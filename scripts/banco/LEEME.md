@@ -1,6 +1,7 @@
 # Banco de pruebas en el teléfono (fase 0)
 
-La app `ar.com.mt0.midoc` por ahora es solo `BenchActivity`. Carga un `.litertlm` con la configuración que
+(Versión en inglés, al día: `README.md`.) El banco es `BenchActivity`, que solo está en las builds debug
+(`app/src/debug/AndroidManifest.xml`). Carga un `.litertlm` con la configuración que
 recibe por extras, corre las pruebas de `files/bench/plan.json`, agrega una línea JSON por prueba a
 `files/bench/results.jsonl` y se cierra. Cada configuración corre en un proceso limpio.
 

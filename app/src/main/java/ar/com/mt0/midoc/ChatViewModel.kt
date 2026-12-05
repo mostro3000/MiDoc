@@ -757,7 +757,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         /**
          * Para las demás interfaces, el system prompt de arriba traducido al inglés, con el idioma de la respuesta.
          * Sin la regla de la coma decimal: no vale para inglés, chino, japonés ni hindi. El castellano es el único que
-         * pasó por el banco; este se probó en el S25 (ver docs/ANALYSIS.md).
+         * pasó por el banco: este no está medido (ver «Translations» en docs/DEVELOPMENT.md).
          */
         fun systemPromptEn(idioma: String) =
             "You are a medical assistant for health professionals and health-science students. Answer in $idioma, " +
