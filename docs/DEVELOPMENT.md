@@ -223,6 +223,10 @@ Don't change these without measuring.
   because its system prompt changed.
 - Failed answers are stored with the `fallida` flag, so they are recognized in any language. Rows from version 1 of
   the database are still recognized by their Spanish notes (`DETENIDA_V1`, `NOTAS_DE_FALLA_V1`).
+- **Right-to-left.** The interface mirrors itself in Arabic (`supportsRtl`). Message text does not follow the
+  interface: answers, questions and reasoning take the direction of the script that dominates them
+  (`direccionDe()` in `ui/Markdown.kt`), and each paragraph is decided on its own. So an English answer stays
+  left-to-right with the app in Arabic, and an Arabic answer that starts with "HbA1c" stays right-to-left.
 - **To add a language:**
   1. Copy `values/strings.xml` to `values-xx/strings.xml` and translate it. The comments in the English file explain
      each string: keep the placeholders and the `\n`, follow the CLDR plural rules, and leave MiDoc, MedGemma, GPU,

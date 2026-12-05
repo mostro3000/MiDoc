@@ -11,6 +11,14 @@
 ▶ **[Watch the 3-minute demo](https://github.com/mostro3000/MiDoc/releases/download/v0.2.0/MiDoc-demo.mp4)**
 · ⬇ **[Download the APK](https://github.com/mostro3000/MiDoc/releases/latest)**
 
+<p align="center">
+  <img src="docs/images/home.png" width="200" alt="Home screen with three suggested questions">
+  <img src="docs/images/lab-report.png" width="200" alt="Answer about a photo of a lab report, with a table of the out-of-range values">
+  <img src="docs/images/image-warning.png" width="200" alt="The warning under every answer about an image">
+  <img src="docs/images/arabic.png" width="200" alt="The interface in Arabic, laid out from right to left">
+</p>
+<p align="center"><sub>Galaxy S25 Ultra. The lab report in the demo is synthetic.</sub></p>
+
 ## What it does
 
 - **Chat with MedGemma 2 E4B**, Google's medical model built on Gemma 4, running on the phone's GPU through
@@ -81,9 +89,10 @@
   reasoning. *Stop* ends an answer early.
 - Ask follow-up questions in the same conversation. The model remembers it up to its 8192-token context. When the
   conversation no longer fits, MiDoc keeps the most recent turns and lets you know.
-- Answers take time. On the S25 Ultra a short text answer takes 10 to 30 seconds, and an image with reasoning one
-  to three minutes. MiDoc keeps the screen on while it answers. If you leave the app, the answer pauses until you
-  come back.
+- Answers take time. On the S25 Ultra, with battery saver on, a text answer took from about 15 seconds to a minute
+  depending on its length, an image with reasoning one to two and a half minutes, and a follow-up question in a
+  chat with an image three to four minutes, most of it reasoning. MiDoc keeps the screen on while it answers. If
+  you leave the app, the answer pauses until you come back.
 - The menu (☰) has your conversations, *New conversation*, *Export*, *Delete*, the *Medical disclaimer*, *About
   MiDoc* and *Language*. Under *Model* you can choose the model and the accelerator (GPU or CPU), or import another
   `.litertlm` model, such as Gemma 4 E4B, for comparison.
