@@ -11,6 +11,7 @@ import android.os.LocaleList
 import android.os.SystemClock
 import android.text.format.DateFormat
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -189,6 +190,9 @@ fun ChatScreen(vm: ChatViewModel, acercaInicial: Boolean = false) {
             }
         }
     }
+
+    // Con el menú abierto, «atrás» lo cierra (sin esto cerraba la app).
+    BackHandler(enabled = drawerState.isOpen) { scope.launch { drawerState.close() } }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -823,7 +827,8 @@ private fun MessageBubble(m: ChatViewModel.ChatMsg, onVer: (String) -> Unit) {
 @Composable
 private fun BurbujaUsuario(m: ChatViewModel.ChatMsg, onVer: (String) -> Unit) {
     if (m.images.isEmpty()) {
-        Text(m.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
+        Text(m.text, style = MaterialTheme.typography.bodyLarge.copy(textDirection = direccionTexto(m.text)),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
         return
     }
     Column(Modifier.padding(5.dp)) {
@@ -838,7 +843,7 @@ private fun BurbujaUsuario(m: ChatViewModel.ChatMsg, onVer: (String) -> Unit) {
         if (m.text.isNotEmpty()) {
             Text(
                 m.text,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyLarge.copy(textDirection = direccionTexto(m.text)),
                 modifier = Modifier.padding(start = 9.dp, end = 9.dp, top = 7.dp, bottom = 5.dp),
             )
         }
@@ -881,7 +886,9 @@ private fun Razonamiento(thought: String, activo: Boolean) {
             if (abierto) {
                 Spacer(Modifier.height(6.dp))
                 SelectionContainer {
-                    Text(thought.trim(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // El razonamiento llega en inglés: con la app en árabe tiene que ir igual de izquierda a derecha.
+                    Text(thought.trim(), style = MaterialTheme.typography.bodySmall.copy(textDirection = direccionTexto(thought)),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else if (activo) {
                 val cola = remember(thought.length / 24) {
@@ -889,7 +896,7 @@ private fun Razonamiento(thought: String, activo: Boolean) {
                     if (t.length <= 150) t else "…" + t.takeLast(150).substringAfter(' ')
                 }
                 Spacer(Modifier.height(4.dp))
-                Text(cola, style = MaterialTheme.typography.bodySmall,
+                Text(cola, style = MaterialTheme.typography.bodySmall.copy(textDirection = direccionTexto(cola)),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(4.dp))

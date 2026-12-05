@@ -20,10 +20,12 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -32,9 +34,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ar.com.mt0.midoc.limpiarLatex
@@ -46,13 +50,48 @@ import ar.com.mt0.midoc.limpiarLatex
 @Composable
 fun MarkdownText(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyLarge) {
     val bloques = remember(text) { bloques(limpiarLatex(text)) }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (b in bloques) when (b) {
-            is Bloque.Parrafo -> Text(remember(b.s) { buildMarkdown(b.s) }, style = style)
-            is Bloque.Tabla -> Tabla(b)
-            Bloque.Regla -> HorizontalDivider(Modifier.padding(vertical = 2.dp))
+    // La dirección sale del texto, no del idioma de la interfaz: una respuesta en inglés con la app en árabe va de
+    // izquierda a derecha (el punto final, las viñetas y las columnas de las tablas incluidos), y al revés. Cada
+    // párrafo toma la de su propio texto.
+    val dir = remember(text) { direccionDe(text) } ?: LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides dir) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (b in bloques) when (b) {
+                is Bloque.Parrafo -> Text(
+                    remember(b.s) { buildMarkdown(b.s) },
+                    style = remember(b.s, style) { style.copy(textDirection = direccionTexto(b.s)) },
+                )
+                is Bloque.Tabla -> Tabla(b)
+                Bloque.Regla -> HorizontalDivider(Modifier.padding(vertical = 2.dp))
+            }
         }
     }
+}
+
+/**
+ * La dirección de la escritura que domina: cuenta las letras de derecha a izquierda (árabe, hebreo) contra las demás.
+ * Con la primera letra, una respuesta en árabe que empieza con «HbA1c» quedaba entera de izquierda a derecha.
+ * null si no hay letras con dirección propia (solo cifras o signos); el empate va de izquierda a derecha.
+ */
+fun direccionDe(s: CharSequence): LayoutDirection? {
+    var ltr = 0
+    var rtl = 0
+    for (c in s) when (Character.getDirectionality(c)) {
+        Character.DIRECTIONALITY_LEFT_TO_RIGHT -> ltr++
+        Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> rtl++
+    }
+    return when {
+        ltr == 0 && rtl == 0 -> null
+        rtl > ltr -> LayoutDirection.Rtl
+        else -> LayoutDirection.Ltr
+    }
+}
+
+/** La dirección de un texto para un TextStyle: la de su escritura dominante, o la del contenido si no tiene letras. */
+fun direccionTexto(s: CharSequence): TextDirection = when (direccionDe(s)) {
+    LayoutDirection.Ltr -> TextDirection.Ltr
+    LayoutDirection.Rtl -> TextDirection.Rtl
+    null -> TextDirection.Content
 }
 
 private sealed interface Bloque {
