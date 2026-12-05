@@ -180,6 +180,9 @@ object EasterEgg {
             strokeJoin = Paint.Join.ROUND
         }
         private val texto = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.MONOSPACE }
+        // Rótulos en el idioma de la app (FC es HR en inglés, ЧСС en ruso...).
+        private val rotuloModelo = "  · MedGemma 2 · " + ctx.getString(R.string.local_100)
+        private val rotuloFc = ctx.getString(R.string.huevo_fc)
         private val rng = Random()
         private val startNanos = System.nanoTime()
         private val density = resources.displayMetrics.density
@@ -393,7 +396,7 @@ object EasterEgg {
             canvas.drawText("MiDoc", monitor.left + dp(14f), monitor.top + dp(19f), texto)
             texto.typeface = Typeface.MONOSPACE
             texto.color = Color.argb(150, Color.red(indigoClaro), Color.green(indigoClaro), Color.blue(indigoClaro))
-            canvas.drawText("  · MedGemma 2 · 100 % local", monitor.left + dp(14f) + texto.measureText("MiDoc"),
+            canvas.drawText(rotuloModelo, monitor.left + dp(14f) + texto.measureText("MiDoc"),
                 monitor.top + dp(19f), texto)
             texto.textAlign = Paint.Align.RIGHT
             texto.color = indigoClaro
@@ -455,7 +458,7 @@ object EasterEgg {
             texto.typeface = Typeface.MONOSPACE
             texto.textSize = dp(11f)
             texto.color = rosa
-            canvas.drawText("FC", panel.left + dp(10f), panel.top + dp(16f), texto)
+            canvas.drawText(rotuloFc, panel.left + dp(10f), panel.top + dp(16f), texto)
             // Corazón que late con la R.
             val r = dp(5f) * (1f + 0.45f * destello)
             paint.style = Paint.Style.FILL

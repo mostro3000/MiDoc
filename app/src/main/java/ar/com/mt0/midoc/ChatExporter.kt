@@ -10,7 +10,9 @@ import android.provider.MediaStore
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import android.text.format.DateFormat
 import java.io.OutputStream
+import java.text.Bidi
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,19 +27,17 @@ object ChatExporter {
 
     data class ExportResult(val uri: Uri, val mime: String, val fileName: String)
 
-    private const val AVISO = "Generado por MiDoc con MedGemma 2, un modelo de IA que corre en el teléfono. Puede " +
-        "equivocarse y no reemplaza la consulta ni el informe de un profesional."
-
     fun export(context: Context, title: String, messages: List<ChatHistoryStore.MessageRow>, docx: Boolean): ExportResult {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        val safe = title.replace(Regex("[^\\p{L}\\p{Nd} _-]"), "").take(40).trim().ifEmpty { "consulta" }
+        val safe = title.replace(Regex("[^\\p{L}\\p{Nd} _-]"), "").take(40).trim()
+            .ifEmpty { context.getString(R.string.rol_consulta) }
         val (name, mime) = if (docx) {
             "MiDoc $safe $stamp.docx" to "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         } else {
             "MiDoc $safe $stamp.pdf" to "application/pdf"
         }
         val uri = writeToDownloads(context, name, mime) { os ->
-            if (docx) writeDocx(os, title, messages) else writePdf(context, os, title, messages)
+            if (docx) writeDocx(context, os, title, messages) else writePdf(context, os, title, messages)
         }
         return ExportResult(uri, mime, name)
     }
@@ -139,10 +139,13 @@ object ChatExporter {
         }
 
         draw(title, header, 4)
-        draw(SimpleDateFormat("d 'de' MMMM 'de' yyyy, HH:mm", Locale("es", "AR")).format(Date()), small, 6)
-        draw(AVISO, small, 16)
+        // La fecha con el formato del idioma: "5 de diciembre de 2026, 17:30", "December 5, 2026, 5:30 PM"...
+        val loc = context.resources.configuration.locales[0]
+        draw(SimpleDateFormat(DateFormat.getBestDateTimePattern(loc, "dMMMMyyyyjmm"), loc).format(Date()), small, 6)
+        draw(context.getString(R.string.export_aviso), small, 16)
+        val consulta = context.getString(R.string.rol_consulta)
         for (m in messages) {
-            draw(if (m.fromUser) "Consulta" else "MiDoc", role, 2)
+            draw(if (m.fromUser) consulta else "MiDoc", role, 2)
             m.images.forEach { image(it) }
             draw(plano(m.text), body, 12)
         }
@@ -153,7 +156,7 @@ object ChatExporter {
 
     // ---------- DOCX (OOXML mínimo: lo abren Word, Google Docs y LibreOffice) ----------
 
-    private fun writeDocx(os: OutputStream, title: String, messages: List<ChatHistoryStore.MessageRow>) {
+    private fun writeDocx(context: Context, os: OutputStream, title: String, messages: List<ChatHistoryStore.MessageRow>) {
         val zip = ZipOutputStream(os)
         fun entry(name: String, content: String) {
             zip.putNextEntry(ZipEntry(name))
@@ -180,10 +183,14 @@ object ChatExporter {
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
         sb.append("<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>")
         sb.append(para(title, bold = true, halfPoints = 32))
-        sb.append(para(AVISO, bold = false, halfPoints = 18))
+        sb.append(para(context.getString(R.string.export_aviso), bold = false, halfPoints = 18))
+        val consulta = context.getString(R.string.rol_consulta)
         for (m in messages) {
-            sb.append(para(if (m.fromUser) "Consulta" else "MiDoc", bold = true, halfPoints = 24))
-            if (m.images.isNotEmpty()) sb.append(para("[${m.images.size} imagen(es) adjunta(s): ver el PDF]", false, 20))
+            sb.append(para(if (m.fromUser) consulta else "MiDoc", bold = true, halfPoints = 24))
+            if (m.images.isNotEmpty()) {
+                val n = m.images.size
+                sb.append(para(context.resources.getQuantityString(R.plurals.imagenes_ver_pdf, n, n), false, 20))
+            }
             plano(m.text).split('\n').forEach { sb.append(para(it, bold = false, halfPoints = 22)) }
             sb.append(para("", bold = false, halfPoints = 22))
         }
@@ -192,9 +199,18 @@ object ChatExporter {
         zip.finish()
     }
 
+    /**
+     * Un párrafo de Word. Si su texto arranca en una escritura de derecha a izquierda (árabe) va como párrafo RTL.
+     * bCs/szCs: Word toma la negrita y el tamaño de esas para el árabe y el hindi (escrituras "complejas").
+     * El orden de los elementos de w:rPr es el del esquema (b, bCs, sz, szCs, rtl): Word es estricto.
+     */
     private fun para(text: String, bold: Boolean, halfPoints: Int): String {
         val esc = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        val rpr = "<w:rPr>${if (bold) "<w:b/>" else ""}<w:sz w:val=\"$halfPoints\"/></w:rPr>"
-        return "<w:p><w:r>$rpr<w:t xml:space=\"preserve\">$esc</w:t></w:r></w:p>"
+        val rtl = !Bidi(text, Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT).baseIsLeftToRight()
+        val ppr = if (rtl) "<w:pPr><w:bidi/></w:pPr>" else ""
+        val negrita = if (bold) "<w:b/><w:bCs/>" else ""
+        val rpr = "<w:rPr>$negrita<w:sz w:val=\"$halfPoints\"/><w:szCs w:val=\"$halfPoints\"/>" +
+            "${if (rtl) "<w:rtl/>" else ""}</w:rPr>"
+        return "<w:p>$ppr<w:r>$rpr<w:t xml:space=\"preserve\">$esc</w:t></w:r></w:p>"
     }
 }

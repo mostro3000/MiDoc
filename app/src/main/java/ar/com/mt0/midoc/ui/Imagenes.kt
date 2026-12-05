@@ -28,6 +28,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import ar.com.mt0.midoc.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -76,7 +78,7 @@ fun Miniatura(name: String, alto: Dp, modifier: Modifier = Modifier, onClick: ((
     ) {
         val b = bmp
         if (b != null) {
-            Image(b, contentDescription = "Imagen adjunta", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Image(b, contentDescription = stringResource(R.string.imagen_adjunta), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
     }
 }
@@ -117,7 +119,7 @@ fun VisorImagen(name: String, onDismiss: () -> Unit) {
                 CircularProgressIndicator(color = Color.White)
             } else {
                 Image(
-                    b, contentDescription = "Imagen",
+                    b, contentDescription = stringResource(R.string.imagen),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize().graphicsLayer(
                         scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y,
@@ -125,7 +127,7 @@ fun VisorImagen(name: String, onDismiss: () -> Unit) {
                 )
             }
             IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp)) {
-                Icon(Icons.Default.Close, contentDescription = "Cerrar", tint = Color.White)
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cerrar), tint = Color.White)
             }
         }
     }

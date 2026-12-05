@@ -1,7 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  MiDoc's interface texts. English is the default (values/); each values-xx/ folder overrides it with the same keys.
+  For translators:
+    - keep %1$s, %2$d, %d, %% and \n exactly as they are; escape apostrophes as \' ;
+    - keep MiDoc, MedGemma, Hugging Face, HAI-DEF, GPU, CPU, PDF, Word, .litertlm and file names untranslated;
+    - the medical warnings must keep their full meaning: do not soften them;
+    - the model's own prompts are not here: they live in ChatViewModel.kt.
+-->
 <resources>
-    <string name="app_name">MiDoc</string>
-    <string name="compartir_con">Preguntarle a MiDoc</string>
-    <!-- Huevo de pascua -->
-    <string name="huevo_volver">tocá para volver</string>
+    <string name="app_name" translatable="false">MiDoc</string>
+
+    <!-- Code of this file's language: the model answers in it (ChatViewModel.prompts). Do not translate. -->
+    <string name="codigo_idioma">en</string>
+
+    <!-- Label of the "share an image with MiDoc" target in other apps -->
+    <string name="compartir_con">Ask MiDoc</string>
+
+    <!-- Side menu -->
+    <string name="conversaciones">Conversations</string>
+    <string name="nueva_consulta">New consultation</string>
+    <string name="exportar">Export</string>
+    <string name="borrar">Delete</string>
+    <string name="aviso_medico">Medical disclaimer</string>
+    <string name="acerca_de">About MiDoc</string>
+    <string name="idioma">Language</string>
+    <string name="idioma_del_sistema">System language</string>
+
+    <!-- Model section of the side menu. seccion_modelo is a small all-caps heading. -->
+    <string name="seccion_modelo">MODEL</string>
+    <string name="activo">Active</string>
+    <string name="acelerador">Accelerator</string>
+    <string name="cpu_sin_imagenes">Images can\'t be analyzed on the CPU.</string>
+    <string name="importar_modelo">Import model (.litertlm)…</string>
+
+    <!-- Engine status line: "MedGemma 2 E4B · GPU · 100% on-device · chat memory reduced" -->
+    <string name="local_100" formatted="false">100% on-device</string>
+    <string name="memoria_reducida">chat memory reduced</string>
+    <string name="no_pudo_cargar">⚠️ %1$s could not load</string>
+    <string name="gpu_no_cargo">⚠️ the GPU did not load: CPU without images</string>
+    <string name="no_es_compatible">⚠️ %1$s is not compatible</string>
+
+    <!-- Loading screen -->
+    <string name="preparando">Preparing…</string>
+    <string name="cargando_el_modelo">Loading the model…</string>
+    <string name="cargando_modelo">Loading %1$s…\nThis takes a few seconds</string>
+    <string name="cambiando_a">Switching to %1$s…\nThe app restarts by itself</string>
+    <string name="importando">Importing %1$s…\n%2$d%%</string>
+    <string name="modelo_importado_reinicio">Model imported\nThe app restarts by itself</string>
+    <string name="sin_modelo_utilizable">No usable model</string>
+
+    <!-- Export and delete dialogs. %1$s is the conversation title. -->
+    <string name="exportar_conversacion">Export conversation</string>
+    <string name="exportar_texto">“%1$s” will be saved to Downloads. The PDF includes the images.</string>
+    <string name="cancelar">Cancel</string>
+    <string name="borrar_conversacion">Delete conversation?</string>
+    <string name="borrar_texto">“%1$s” and its images will be deleted from the phone.</string>
+
+    <!-- Short messages (toasts) -->
+    <string name="no_se_pudo_exportar">Could not export</string>
+    <string name="guardado_en_descargas">Saved to Downloads: %1$s</string>
+    <string name="compartir_archivo">Share %1$s</string>
+    <string name="no_se_pudo_abrir_imagen">Could not open the image</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="one">Up to %d image per message</item>
+        <item quantity="other">Up to %d images per message</item>
+    </plurals>
+    <string name="cpu_no_analiza">Images can\'t be analyzed with the engine on the CPU: switch to GPU in the menu</string>
+    <string name="no_es_litertlm">That is not a .litertlm model</string>
+    <string name="copia_incompleta">Incomplete copy: try again</string>
+    <string name="modelo_importado_menu">Model imported: choose it in the menu</string>
+    <string name="no_se_pudo_importar">Could not import the model</string>
+    <string name="nota_reinicio">This chat\'s memory was rebuilt: the model no longer sees the earlier images. To ask about one, attach it again.</string>
+
+    <!-- First screen when the model file is missing -->
+    <string name="falta_modelo">Model missing</string>
+    <string name="falta_modelo_texto">MiDoc needs MedGemma 2 E4B (medgemma-2-e4b-it.litertlm, 4.7 GB). Download it from Hugging Face (litert-community/medgemma-2-e4b-it-litert-lm, after accepting the HAI-DEF terms) and import it once: after that the app does not use the internet.</string>
+    <string name="importar_desde_descargas">Import model from Downloads…</string>
+
+    <!-- Empty chat: invitation and three example questions -->
+    <string name="vacio">Ask about health or attach a photo of a lab report, a prescription or an X-ray</string>
+    <string-array name="sugerencias">
+        <item>What does low ferritin mean?</item>
+        <item>Which check-ups are recommended from age 50?</item>
+        <item>Explain what HbA1c is and which values are normal</item>
+    </string-array>
+
+    <!-- Input bar. razonar is a toggle chip that turns on the model's step-by-step reasoning. -->
+    <string name="quitar">Remove</string>
+    <string name="razonar">Reasoning</string>
+    <string name="razona_siempre">With images it always reasons</string>
+    <string name="puede_equivocarse">May be wrong · not a substitute for a doctor</string>
+    <string name="adjuntar_imagen">Attach image</string>
+    <string name="galeria">Gallery</string>
+    <string name="camara">Camera</string>
+    <string name="preguntar_imagen">Ask about the image (optional)…</string>
+    <string name="escribir_consulta">Type your question…</string>
+    <string name="detener">Stop</string>
+    <string name="enviar">Send</string>
+
+    <!-- Answer bubble -->
+    <string name="analizando_imagen">analyzing the image…</string>
+    <string name="pensando">thinking…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="one">Reasoning… (%d word)</item>
+        <item quantity="other">Reasoning… (%d words)</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="one">Reasoning (%d word)</item>
+        <item quantity="other">Reasoning (%d words)</item>
+    </plurals>
+    <string name="plegar">Collapse</string>
+    <string name="ver_razonamiento">Show the reasoning</string>
+    <string name="se_pausa">If you leave the app, it pauses until you come back.</string>
+    <string name="aviso_imagen">Automated reading: it may miss findings. A “normal” from the model rules nothing out; have a professional confirm it.</string>
+    <string name="copiar">Copy</string>
+    <string name="terminando_anterior">⏳ Finishing the previous answer in the background…</string>
+    <!-- Default title of a conversation that starts with an image and no text -->
+    <string name="consulta_con_imagen">Question with image</string>
+
+    <!-- Notes saved with an answer that went wrong. They are stored with the chat. -->
+    <string name="respuesta_detenida">Answer stopped.</string>
+    <string name="nota_respuesta_cortada">⚠️ Answer cut off: the model started repeating itself.</string>
+    <string name="nota_sin_respuesta">⚠️ The model kept reasoning and never answered. Try again or make the question more specific.</string>
+    <string name="nota_bucle_razonando">⚠️ The model got stuck reasoning (it kept repeating itself) and was stopped before it answered. Try again or make the question more specific.</string>
+
+    <!-- Engine errors, shown after ⚠️ -->
+    <string name="modelo_no_cargado">Model not loaded</string>
+    <string name="modelo_ocupado">The model is still busy with the previous answer; try again in a moment</string>
+    <string name="mensaje_largo">The message is too long for the model\'s memory: shorten it.</string>
+    <string name="modelo_trabado">The model stopped responding. Try again.</string>
+
+    <!-- About dialog -->
+    <string name="acerca_texto">Health questions with MedGemma 2, Google\'s medical AI model, running entirely on the phone: no internet and no servers. It reads text and images.</string>
+    <string name="version">Version %1$s</string>
+    <string name="imagenes_tokens">Images at 1120 tokens, always with reasoning</string>
+    <string name="memoria_chat">Current chat memory: %1$d of %2$d tokens</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="one">%d saved conversation</item>
+        <item quantity="other">%d saved conversations</item>
+    </plurals>
+    <string name="no_reemplaza">Not a substitute for a medical consultation.</string>
+    <string name="cerrar">Close</string>
+
+    <!-- Medical disclaimer: shown before first use, it has to be accepted. Keep its full meaning. -->
+    <string name="antes_de_usar">Before using MiDoc</string>
+    <string name="aviso_1">MiDoc uses MedGemma 2, an artificial intelligence model. It can be wrong, miss important information or make it up.</string>
+    <string name="aviso_2">It does not replace a consultation, a diagnosis or a report by a health professional.</string>
+    <string name="aviso_3">With images (X-rays, photos of lab reports or of the skin) it may not see a lesion: a “normal” from the model rules nothing out.</string>
+    <!-- Emergency numbers depend on the country: keep it generic. -->
+    <string name="aviso_urgencia">In an emergency, call your local emergency number.</string>
+    <string name="aviso_privacidad">Everything runs on the phone: your questions and images never leave the device, and the app does not use the internet.</string>
+    <string name="entendido">Got it</string>
+
+    <!-- Images -->
+    <string name="imagen_adjunta">Attached image</string>
+    <string name="imagen">Image</string>
+
+    <!-- Exported PDF and Word files. rol_consulta labels the user's messages (the answers are labeled MiDoc). -->
+    <string name="export_aviso">Generated by MiDoc with MedGemma 2, an AI model that runs on the phone. It can be wrong and does not replace a consultation or a professional\'s report.</string>
+    <string name="rol_consulta">Question</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="one">[%d attached image: see the PDF]</item>
+        <item quantity="other">[%d attached images: see the PDF]</item>
+    </plurals>
+
+    <!-- Easter egg (a patient monitor). huevo_fc is the heart-rate label, as abbreviated on bedside monitors. -->
+    <string name="huevo_fc">HR</string>
+    <string name="huevo_volver">tap to go back</string>
 </resources>

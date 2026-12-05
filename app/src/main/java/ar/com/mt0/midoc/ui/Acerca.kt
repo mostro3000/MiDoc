@@ -19,11 +19,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import ar.com.mt0.midoc.R
 
 /** "Acerca de": un toque en el título (seis seguidos abren el huevo de pascua). */
 @Composable
@@ -43,29 +46,28 @@ fun DialogoAcerca(
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    "Consultas de salud con MedGemma 2, el modelo de IA médica de Google, corriendo entero en el " +
-                        "teléfono: sin internet y sin servidores. Lee texto e imágenes.",
+                    stringResource(R.string.acerca_texto),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Spacer(Modifier.height(14.dp))
-                Text("Versión $version", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.version, version), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.height(6.dp))
                 val gris = MaterialTheme.colorScheme.onSurfaceVariant
                 Text(estado, style = MaterialTheme.typography.bodySmall, color = gris, textAlign = TextAlign.Center)
-                Text("Imágenes a 1120 tokens, siempre con razonamiento", style = MaterialTheme.typography.bodySmall,
+                Text(stringResource(R.string.imagenes_tokens), style = MaterialTheme.typography.bodySmall,
                     color = gris, textAlign = TextAlign.Center)
                 memoria?.let { (usados, tope) ->
-                    Text("Memoria del chat actual: $usados de $tope tokens", style = MaterialTheme.typography.bodySmall,
+                    Text(stringResource(R.string.memoria_chat, usados, tope), style = MaterialTheme.typography.bodySmall,
                         color = gris, textAlign = TextAlign.Center)
                 }
                 Text(
-                    if (conversaciones == 1) "1 conversación guardada" else "$conversaciones conversaciones guardadas",
+                    pluralStringResource(R.plurals.conversaciones_guardadas, conversaciones, conversaciones),
                     style = MaterialTheme.typography.bodySmall, color = gris,
                 )
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    "No reemplaza la consulta médica.",
+                    stringResource(R.string.no_reemplaza),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
@@ -75,7 +77,7 @@ fun DialogoAcerca(
                     color = MaterialTheme.colorScheme.tertiary)
             }
         },
-        confirmButton = { TextButton(onClick = onCerrar) { Text("Cerrar") } },
+        confirmButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.cerrar)) } },
     )
 }
 
@@ -86,20 +88,19 @@ fun DialogoAviso(primeraVez: Boolean, onAceptar: () -> Unit) {
         onDismissRequest = { if (!primeraVez) onAceptar() },
         properties = DialogProperties(dismissOnBackPress = !primeraVez, dismissOnClickOutside = !primeraVez),
         icon = { Icon(Iconos.HealthAndSafety, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary) },
-        title = { Text("Antes de usar MiDoc", textAlign = TextAlign.Center) },
+        title = { Text(stringResource(R.string.antes_de_usar), textAlign = TextAlign.Center) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Punto("MiDoc usa MedGemma 2, un modelo de inteligencia artificial. Puede equivocarse, pasar por alto " +
-                    "datos importantes o inventarlos.")
-                Punto("No reemplaza la consulta, el diagnóstico ni el informe de un profesional de la salud.")
-                Punto("Con imágenes (radiografías, fotos de análisis, de la piel) puede no ver una lesión: un " +
-                    "«normal» del modelo no descarta nada.")
-                Punto("Ante una urgencia, llamá al 107 o al 911.")
-                Punto("Todo corre en el teléfono: las consultas y las imágenes no salen del equipo y la app no usa " +
-                    "internet.")
+                Punto(stringResource(R.string.aviso_1))
+                Punto(stringResource(R.string.aviso_2))
+                Punto(stringResource(R.string.aviso_3))
+                Punto(stringResource(R.string.aviso_urgencia))
+                Punto(stringResource(R.string.aviso_privacidad))
             }
         },
-        confirmButton = { Button(onClick = onAceptar) { Text(if (primeraVez) "Entendido" else "Cerrar") } },
+        confirmButton = {
+            Button(onClick = onAceptar) { Text(stringResource(if (primeraVez) R.string.entendido else R.string.cerrar)) }
+        },
     )
 }
 

@@ -8,7 +8,8 @@
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <!-- allowBackup=false y dataExtractionRules: ni el Auto Backup a Drive ni la transferencia a otro teléfono
-         se llevan files/ (chats e imágenes). -->
+         se llevan files/ (chats e imágenes). localeConfig: los idiomas de res/values-* (el selector de idioma de la
+         app en Android 13 o más); supportsRtl, por el árabe. -->
     <application
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
@@ -16,6 +17,8 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:largeHeap="true"
+        android:supportsRtl="true"
+        android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.MiDoc">
 
         <!-- GPU de LiteRT-LM (OpenCL) -->
@@ -46,14 +49,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Banco de la fase 0 (scripts/banco/en_telefono.sh lo lanza con am start): sin ícono en el launcher. -->
-        <activity
-            android:name=".BenchActivity"
-            android:exported="true"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true"
-            android:theme="@android:style/Theme.Material.NoActionBar"
-            android:configChanges="orientation|screenSize|keyboardHidden" />
+        <!-- BenchActivity (el banco de la fase 0) se declara en src/debug/AndroidManifest.xml: no va en la release. -->
 
         <!-- Fotos de la cámara (intent TakePicture, sin permiso CAMERA): van a cache/camara/. -->
         <provider

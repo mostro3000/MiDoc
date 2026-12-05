@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo en las builds debug: el banco de la fase 0, que scripts/banco/en_telefono.sh lanza con am start (sin ícono
+     en el launcher). No va en la release: está exportada, enciende la pantalla y corre el modelo con un plan de
+     /data/local/tmp. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".BenchActivity"
+            android:exported="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@android:style/Theme.Material.NoActionBar"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
+</manifest>

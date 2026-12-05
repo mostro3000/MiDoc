@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's languages (one res/values-xx folder each). Android 13+ lists them under Settings › Apps › MiDoc ›
+     Language, and MiDoc's own Language menu uses the same list. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="es" />
+    <locale android:name="pt" />
+    <locale android:name="fr" />
+    <locale android:name="de" />
+    <locale android:name="it" />
+    <locale android:name="ru" />
+    <locale android:name="zh-CN" />
+    <locale android:name="ja" />
+    <locale android:name="ar" />
+    <locale android:name="hi" />
+</locale-config>

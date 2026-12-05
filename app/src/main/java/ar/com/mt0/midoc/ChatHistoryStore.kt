@@ -9,9 +9,9 @@ import org.json.JSONArray
 /**
  * Historial en files/../databases/chats.db (SQLite del sistema: ../IA usaba el bundled por FTS5, que acá no hace
  * falta). Cada mensaje guarda su razonamiento aparte y los nombres de sus imágenes (en files/imagenes/).
- * Todo el acceso va fuera del hilo de UI (lo garantiza el ViewModel).
+ * Todo el acceso va fuera del hilo de UI (lo garantiza el ViewModel). Versión 2: la columna `fallida`.
  */
-class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db", null, 1) {
+class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db", null, 2) {
 
     data class ChatRow(val id: Long, val title: String, val updated: Long)
 
@@ -22,6 +22,8 @@ class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db",
         val thought: String,
         val images: List<String>,
         val ts: Long,
+        /** La respuesta terminó mal (ver ChatViewModel.fallida). Columna desde la versión 2. */
+        val fallida: Boolean = false,
     )
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -32,12 +34,18 @@ class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db",
         db.execSQL(
             "CREATE TABLE messages(id INTEGER PRIMARY KEY AUTOINCREMENT, chat_id INTEGER NOT NULL, " +
                 "from_user INTEGER NOT NULL, text TEXT NOT NULL, thought TEXT NOT NULL DEFAULT '', " +
-                "images TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL)"
+                "images TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL, fallida INTEGER NOT NULL DEFAULT 0)"
         )
         db.execSQL("CREATE INDEX idx_messages_chat ON messages(chat_id)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    /**
+     * v2 (2026-12-05, con los idiomas): la columna `fallida`, que antes se deducía de la nota en castellano. Las filas
+     * viejas quedan en 0 y el ViewModel las sigue reconociendo por esa nota.
+     */
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) db.execSQL("ALTER TABLE messages ADD COLUMN fallida INTEGER NOT NULL DEFAULT 0")
+    }
 
     @Synchronized
     fun listChats(): List<ChatRow> {
@@ -75,7 +83,10 @@ class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db",
     }
 
     @Synchronized
-    fun addMessage(chatId: Long, fromUser: Boolean, text: String, thought: String = "", images: List<String> = emptyList()): Long =
+    fun addMessage(
+        chatId: Long, fromUser: Boolean, text: String, thought: String = "", images: List<String> = emptyList(),
+        fallida: Boolean = false,
+    ): Long =
         writableDatabase.insertOrThrow("messages", null, ContentValues().apply {
             put("chat_id", chatId)
             put("from_user", if (fromUser) 1 else 0)
@@ -83,6 +94,7 @@ class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db",
             put("thought", thought)
             put("images", if (images.isEmpty()) "" else JSONArray(images).toString())
             put("ts", System.currentTimeMillis())
+            put("fallida", if (fallida) 1 else 0)
         })
 
     @Synchronized
@@ -95,12 +107,12 @@ class ChatHistoryStore(context: Context) : SQLiteOpenHelper(context, "chats.db",
     fun loadMessages(chatId: Long): List<MessageRow> {
         val out = ArrayList<MessageRow>()
         readableDatabase.rawQuery(
-            "SELECT id, from_user, text, thought, images, ts FROM messages WHERE chat_id = ? ORDER BY id",
+            "SELECT id, from_user, text, thought, images, ts, fallida FROM messages WHERE chat_id = ? ORDER BY id",
             arrayOf(chatId.toString()),
         ).use { c ->
             while (c.moveToNext()) {
                 out.add(MessageRow(c.getLong(0), c.getInt(1) == 1, c.getString(2), c.getString(3),
-                    imagesOf(c.getString(4)), c.getLong(5)))
+                    imagesOf(c.getString(4)), c.getLong(5), c.getInt(6) == 1))
             }
         }
         return out

@@ -5,6 +5,7 @@ package ar.com.mt0.midoc.llm
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
+import ar.com.mt0.midoc.R
 import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
@@ -49,6 +50,9 @@ import java.util.concurrent.atomic.AtomicLong
  *   semáforo de turno se libera recién ahí.
  */
 class GemmaEngine(private val context: Context) {
+
+    /** El vigilante cortó un turno que dejó de dar tokens: el ViewModel guarda la respuesta como fallida. */
+    class Trabado(mensaje: String) : IllegalStateException(mensaje)
 
     /** Un turno del historial para rehacer la conversación (sin razonamiento ni imágenes). */
     data class Turno(val fromUser: Boolean, val text: String)
@@ -159,10 +163,10 @@ class GemmaEngine(private val context: Context) {
         images: List<File>,
         think: Boolean,
     ): Flow<Delta> {
-        val eng = engine ?: error("Modelo no cargado")
+        val eng = engine ?: error(context.getString(R.string.modelo_no_cargado))
         return callbackFlow {
             if (!turnSemaphore.tryAcquire(180, TimeUnit.SECONDS)) {
-                close(IllegalStateException("El modelo sigue ocupado con la respuesta anterior; probá de nuevo en un momento"))
+                close(IllegalStateException(context.getString(R.string.modelo_ocupado)))
                 return@callbackFlow
             }
             val turnReleased = AtomicBoolean(false)
@@ -177,7 +181,7 @@ class GemmaEngine(private val context: Context) {
             val need = images.size * (imageBudget + 16) + text.length / 3 + 64 + maxOut
             if (need > contextLimit) {
                 finishTurn()
-                close(IllegalArgumentException("El mensaje es demasiado largo para la memoria del modelo: acortalo."))
+                close(IllegalArgumentException(context.getString(R.string.mensaje_largo)))
                 return@callbackFlow
             }
             val c: Conversation = try {
@@ -245,7 +249,7 @@ class GemmaEngine(private val context: Context) {
                     // La conversación queda en un estado incierto: se descarta y se rehace en el próximo turno.
                     if (conv === c) dropConversation()
                     finishTurn()
-                    close(IllegalStateException("El modelo dejó de responder. Probá de nuevo."))
+                    close(Trabado(context.getString(R.string.modelo_trabado)))
                     break
                 }
             }

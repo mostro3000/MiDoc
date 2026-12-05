@@ -29,10 +29,13 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
     sealed interface UiState {
         data class Missing(val files: List<String>) : UiState
-        data class Loading(val stage: String) : UiState
+        data class Loading(val stage: Txt) : UiState
         data object Ready : UiState
         data class Failed(val message: String) : UiState
     }
+
+    /** Lo que se muestra del motor (menú y "Acerca de"): el modelo, el acelerador y los avisos de la carga. */
+    data class EstadoMotor(val modelo: String, val backend: String, val notas: List<Txt> = emptyList())
 
     data class ChatMsg(
         val id: Long,
@@ -49,14 +52,14 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         val nota: String? = null,
     )
 
-    private val _state = MutableStateFlow<UiState>(UiState.Loading("Preparando…"))
+    private val _state = MutableStateFlow<UiState>(UiState.Loading(Txt(R.string.preparando)))
     val state: StateFlow<UiState> = _state
 
     private val _messages = MutableStateFlow<List<ChatMsg>>(emptyList())
     val messages: StateFlow<List<ChatMsg>> = _messages
 
-    private val _status = MutableStateFlow("")
-    val status: StateFlow<String> = _status
+    private val _status = MutableStateFlow<EstadoMotor?>(null)
+    val status: StateFlow<EstadoMotor?> = _status
 
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy
@@ -130,13 +133,13 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             // Si la sesión anterior murió generando (SIGSEGV del native, como en ../IA con prompts largos), a la
             // SEGUNDA muerte seguida se achica la memoria del chat. Cerrar la app a mano mientras responde es normal
             // y no debe degradar nada.
-            var nota = ""
+            val notas = mutableListOf<Txt>()
             if (prefs.getBoolean("generating", false)) {
                 val strikes = prefs.getInt("gen_crashes", 0) + 1
                 if (strikes >= 2) {
                     val lim = (prefs.getInt("ctx_limit", DEFAULT_CTX) * 3 / 4).coerceAtLeast(MIN_CTX)
                     prefs.edit().putInt("ctx_limit", lim).putInt("gen_crashes", 0).commit()
-                    nota = " · memoria del chat reducida"
+                    notas += Txt(R.string.memoria_reducida)
                     Log.w(TAG, "2 muertes generando; tope de contexto → $lim tokens")
                 } else {
                     prefs.edit().putInt("gen_crashes", strikes).commit()
@@ -156,11 +159,11 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             if (fails >= 2) {
                 if (available.size > 1) {
                     chosen = available.first { it != chosen0 }
-                    nota += " · ⚠️ ${prettyModelName(chosen0)} no pudo cargar"
+                    notas += Txt(R.string.no_pudo_cargar, prettyModelName(chosen0))
                 } else if (!cpu) {
                     cpu = true
                     prefs.edit().putBoolean("use_cpu", true).commit()
-                    nota += " · ⚠️ la GPU no cargó: CPU sin imágenes"
+                    notas += Txt(R.string.gpu_no_cargo)
                 }
                 prefs.edit().putInt("load_fails", 0).commit()
             }
@@ -173,7 +176,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             for (m in listOf(chosen) + available.filter { it != chosen }) {
                 val g = GemmaEngine(ctx)
                 try {
-                    _state.value = UiState.Loading("Cargando ${prettyModelName(m)}…\nTarda unos segundos")
+                    _state.value = UiState.Loading(Txt(R.string.cargando_modelo, prettyModelName(m)))
                     g.load(modelFile(m).absolutePath, preferCpu = cpu)
                     engine = g
                     loadedWith = m
@@ -184,16 +187,17 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                     runCatching { g.close() }
                 }
             }
-            if (loadedWith == null) throw (lastError ?: IllegalStateException("Sin modelo utilizable"))
-            if (loadedWith != chosen) nota += " · ⚠️ ${prettyModelName(chosen)} no es compatible"
+            if (loadedWith == null) throw (lastError ?: IllegalStateException(ctx.getString(R.string.sin_modelo_utilizable)))
+            if (loadedWith != chosen) notas += Txt(R.string.no_es_compatible, prettyModelName(chosen))
             _selectedModel.value = loadedWith
             prefs.edit().putString("model", loadedWith).remove("model_loading").putInt("load_fails", 0).commit()
 
             engine.contextLimit = prefs.getInt("ctx_limit", DEFAULT_CTX)
             _visionOk.value = engine.visionOk
-            _status.value = "${prettyModelName(loadedWith)} · ${engine.backendUsed} · 100 % local$nota"
+            _status.value = EstadoMotor(prettyModelName(loadedWith), engine.backendUsed, notas)
             _state.value = UiState.Ready
-            Log.i(TAG, "listo: ${_status.value} · visión=${engine.visionOk} · tope=${engine.contextLimit}")
+            Log.i(TAG, "listo: ${prettyModelName(loadedWith)} · ${engine.backendUsed} · ${notas.size} avisos · " +
+                "visión=${engine.visionOk} · tope=${engine.contextLimit}")
             debugPendiente?.let { d -> debugPendiente = null; correrDebug(d) }
         } catch (e: Throwable) {
             Log.e(TAG, "error inicializando", e)
@@ -250,13 +254,14 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                         libres--
                     } catch (e: Throwable) {
                         Log.w(TAG, "no se pudo abrir $u", e)
-                        _avisos.tryEmit("No se pudo abrir la imagen")
+                        _avisos.tryEmit(ctx.getString(R.string.no_se_pudo_abrir_imagen))
                     } finally {
                         if (borrarDespues) runCatching { u.path?.let { File(ctx.cacheDir, "camara/" + File(it).name).delete() } }
                     }
                 }
                 if (omitidas > 0) {
-                    _avisos.tryEmit("Hasta ${GemmaEngine.MAX_IMAGES_POR_MENSAJE} imágenes por mensaje")
+                    val max = GemmaEngine.MAX_IMAGES_POR_MENSAJE
+                    _avisos.tryEmit(ctx.resources.getQuantityString(R.plurals.hasta_n_imagenes, max, max))
                 }
             } finally {
                 _importando.value = false
@@ -328,12 +333,40 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- Preguntar ----------
 
+    /**
+     * Lo que lee el modelo, en el idioma de la interfaz: R.string.codigo_idioma sale del mismo values-xx que eligió
+     * Android para los textos (también con es-MX, pt-BR o un idioma sin traducción, que cae en inglés). En
+     * castellano, los textos que midieron el banco y la fase 0, sin tocar; en los demás, su traducción al inglés con
+     * el idioma de la respuesta.
+     */
+    private class Prompts(
+        val codigo: String,
+        val sistema: String,
+        val soloImagen: String,
+        val guia: String,
+        val imagenesAntes: (Int) -> String,
+    )
+
+    private fun prompts(): Prompts {
+        val codigo = ctx.getString(R.string.codigo_idioma)
+        if (codigo == "es") {
+            return Prompts(codigo, SYSTEM_PROMPT, PROMPT_SOLO_IMAGEN, GUIA_SEGUIMIENTO) { n ->
+                "[$n imagen(es) adjunta(s) antes; ya no están disponibles] "
+            }
+        }
+        val idioma = IDIOMA_EN[codigo] ?: "English"
+        val soloImagen = if (idioma == "English") PROMPT_SOLO_IMAGEN_EN else "$PROMPT_SOLO_IMAGEN_EN Answer in $idioma."
+        return Prompts(codigo, systemPromptEn(idioma), soloImagen, GUIA_SEGUIMIENTO_EN) { n ->
+            "[$n image(s) attached earlier; no longer available] "
+        }
+    }
+
     fun ask(question: String) {
         val imgs = _adjuntos.value
         val q = question.trim()
         if (_busy.value || _state.value != UiState.Ready || (q.isEmpty() && imgs.isEmpty())) return
         if (imgs.isNotEmpty() && !engine.visionOk) {
-            _avisos.tryEmit("Con el motor en CPU no se pueden analizar imágenes: pasá a GPU en el menú")
+            _avisos.tryEmit(ctx.getString(R.string.cpu_no_analiza))
             return
         }
         val imagenesAntes = _messages.value.any { it.images.isNotEmpty() }
@@ -345,9 +378,10 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         // reinterpretó el análisis desde cero, dio por normales la glucemia de 131, la HbA1c de 7,1 % y el LDL de 162
         // (al revés que su primera respuesta) y entró en bucle; con ella respondió bien. La burbuja y el historial
         // guardan la pregunta tal cual.
+        val p = prompts()
         val textoModelo = when {
-            q.isEmpty() -> PROMPT_SOLO_IMAGEN
-            imgs.isEmpty() && imagenesAntes -> GUIA_SEGUIMIENTO + q
+            q.isEmpty() -> p.soloImagen
+            imgs.isEmpty() && imagenesAntes -> p.guia + q
             else -> q
         }
         _busy.value = true
@@ -365,7 +399,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             var revisadoTh = 0
             var revisadoSb = 0
             try {
-                val titulo = q.ifEmpty { "Consulta con imagen" }.lineSequence().first().take(48)
+                val titulo = q.ifEmpty { ctx.getString(R.string.consulta_con_imagen) }.lineSequence().first().take(48)
                 val cid = chatId ?: history.createChat(titulo).also {
                     currentChatId = it
                     _currentTitle.value = titulo
@@ -374,15 +408,16 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 chatId = cid
                 history.addMessage(cid, true, q, images = imgs)
                 if (engine.isTurnBusy) {
-                    update(answerId) { it.copy(nota = "⏳ Terminando la respuesta anterior en segundo plano…") }
+                    update(answerId) { it.copy(nota = ctx.getString(R.string.terminando_anterior)) }
                 }
+                Log.i(TAG, "pregunta con los prompts en '${p.codigo}'")
                 // Marca en disco: si el proceso muere acá (SIGSEGV del native), el próximo arranque lo detecta.
                 prefs.edit().putBoolean("generating", true).commit()
                 genMutex.withLock {
                     engine.ask(
                         chatKey = cid,
-                        systemPrompt = SYSTEM_PROMPT,
-                        historial = { historialPara(cid) },
+                        systemPrompt = p.sistema,
+                        historial = { historialPara(cid, p) },
                         text = textoModelo,
                         images = imgs.map { ImagePrep.file(ctx, it) },
                         think = think,
@@ -410,7 +445,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                             }
                             is GemmaEngine.Delta.Reiniciada -> {
                                 if (d.turnosDescartados > 0 || imagenesAntes) {
-                                    _avisos.tryEmit(NOTA_REINICIO)
+                                    _avisos.tryEmit(ctx.getString(R.string.nota_reinicio))
                                 }
                             }
                         }
@@ -419,19 +454,23 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 Log.i(TAG, "respuesta: ${sb.length} chars, razonamiento ${th.length} chars")
                 // Razonó hasta gastar todo el tope y no escribió nada (2026-12-05: un seguimiento, 7 min).
                 if (sb.isBlank()) engine.descartarConversacion()
-                terminar(answerId, cid, sb.toString(), th.toString(), if (sb.isBlank()) NOTA_SIN_RESPUESTA else null)
+                terminar(answerId, cid, sb.toString(), th.toString(),
+                    if (sb.isBlank()) ctx.getString(R.string.nota_sin_respuesta) else null, fallida = sb.isBlank())
             } catch (e: BucleDetectado) {
                 Log.w(TAG, "bucle cortado: respuesta ${sb.length} chars, razonamiento ${th.length} chars")
                 // El turno roto no queda en la memoria del modelo: el próximo la rehace sin él (ver historialPara).
                 engine.descartarConversacion()
-                terminar(answerId, chatId, sb.toString(), th.toString(),
-                    if (sb.isBlank()) NOTA_BUCLE_RAZONANDO else NOTA_RESPUESTA_CORTADA)
+                terminar(answerId, chatId, sb.toString(), th.toString(), ctx.getString(
+                    if (sb.isBlank()) R.string.nota_bucle_razonando else R.string.nota_respuesta_cortada), fallida = true)
             } catch (e: CancellationException) {
                 // Parada del usuario: lo generado queda como respuesta.
-                terminar(answerId, chatId, sb.toString(), th.toString(), if (sb.isEmpty()) "Respuesta detenida." else null)
+                terminar(answerId, chatId, sb.toString(), th.toString(),
+                    if (sb.isEmpty()) ctx.getString(R.string.respuesta_detenida) else null, fallida = sb.isBlank())
             } catch (e: Throwable) {
                 Log.e(TAG, "error generando", e)
-                terminar(answerId, chatId, sb.toString(), th.toString(), "⚠️ ${e.message ?: e}")
+                // Sin texto, o el vigilante con el turno a medias: no vuelve al modelo como respuesta suya.
+                terminar(answerId, chatId, sb.toString(), th.toString(), "⚠️ ${e.message ?: e}",
+                    fallida = sb.isBlank() || e is GemmaEngine.Trabado)
             } finally {
                 prefs.edit().putBoolean("generating", false).putInt("gen_crashes", 0).commit()
                 _busy.value = false
@@ -440,12 +479,16 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private fun terminar(answerId: Long, chatId: Long?, text: String, thought: String, nota: String?) {
+    /**
+     * Cierra la respuesta y la guarda con su nota al final. [fallida]: terminó mal (vacía, cortada por bucle, por el
+     * vigilante o detenida sin texto) y no vuelve al modelo en el historial (ver [historialPara]).
+     */
+    private fun terminar(answerId: Long, chatId: Long?, text: String, thought: String, nota: String?, fallida: Boolean) {
         update(answerId) { it.copy(text = text, thought = thought, done = true, nota = nota) }
         if (chatId == null) return
         val guardado = if (nota != null && text.isNotEmpty()) "$text\n\n$nota" else text.ifEmpty { nota ?: "" }
         runCatching {
-            history.addMessage(chatId, false, guardado, thought)
+            history.addMessage(chatId, false, guardado, thought, fallida = fallida)
             history.touchChat(chatId)
             refreshChats()
         }.onFailure { Log.e(TAG, "no se guardó la respuesta", it) }
@@ -459,7 +502,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
      * Historial del chat para rehacer la conversación del modelo: todo menos el último mensaje (el que se está
      * mandando). Las imágenes no se reenvían: el turno del usuario lo dice, para que el modelo no las dé por vistas.
      */
-    private fun historialPara(cid: Long): List<GemmaEngine.Turno> {
+    private fun historialPara(cid: Long, p: Prompts): List<GemmaEngine.Turno> {
         val turnos = ArrayList<GemmaEngine.Turno>()
         for (r in history.loadMessages(cid).dropLast(1)) {
             // Una respuesta fallida no vuelve al modelo como suya, ni la pregunta que la provocó: con su propio
@@ -469,7 +512,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 continue
             }
             val t = if (r.fromUser && r.images.isNotEmpty()) {
-                "[${r.images.size} imagen(es) adjunta(s) antes; ya no están disponibles] " + r.text.ifEmpty { PROMPT_SOLO_IMAGEN }
+                p.imagenesAntes(r.images.size) + r.text.ifEmpty { p.soloImagen }
             } else r.text
             turnos += GemmaEngine.Turno(r.fromUser, t)
         }
@@ -477,14 +520,16 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Respuesta guardada que terminó mal: cortada por bucle, vacía, por el vigilante o detenida sin texto. Se
-     * reconoce por la nota con que la guarda [terminar] (al final, tras una línea en blanco, o sola). Una respuesta
-     * del modelo que empiece con ⚠️ no cuenta: solo las de una línea, que son nuestras notas de error.
+     * Respuesta guardada que terminó mal: cortada por bucle, vacía, por el vigilante o detenida sin texto. Desde la
+     * versión 2 de chats.db lo dice la columna `fallida`, en cualquier idioma. Las de antes (todas en castellano) se
+     * reconocen por la nota con que las guardaba [terminar]: al final, tras una línea en blanco, o sola. Una
+     * respuesta del modelo que empiece con ⚠️ no cuenta: solo las de una línea, que son nuestras notas de error.
      */
     private fun fallida(r: ChatHistoryStore.MessageRow): Boolean {
         if (r.fromUser) return false
+        if (r.fallida) return true
         val t = r.text.trim()
-        return t.isEmpty() || t == "Respuesta detenida." || t.substringAfterLast("\n\n") in NOTAS_DE_FALLA ||
+        return t.isEmpty() || t == DETENIDA_V1 || t.substringAfterLast("\n\n") in NOTAS_DE_FALLA_V1 ||
             (t.startsWith("⚠️") && '\n' !in t)
     }
 
@@ -554,14 +599,14 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     fun switchBackend(cpu: Boolean) {
         if (_busy.value || _state.value !is UiState.Ready || cpu == _useCpu.value) return
         prefs.edit().putBoolean("use_cpu", cpu).remove("model_loading").putInt("load_fails", 0).commit()
-        _state.value = UiState.Loading("Cambiando a ${if (cpu) "CPU" else "GPU"}…\nLa app se reinicia sola")
+        _state.value = UiState.Loading(Txt(R.string.cambiando_a, if (cpu) "CPU" else "GPU"))
         restartApp()
     }
 
     fun switchModel(fileName: String) {
         if (_busy.value || _state.value !is UiState.Ready || fileName == _selectedModel.value) return
         prefs.edit().putString("model", fileName).remove("model_loading").putInt("load_fails", 0).commit()
-        _state.value = UiState.Loading("Cambiando a ${prettyModelName(fileName)}…\nLa app se reinicia sola")
+        _state.value = UiState.Loading(Txt(R.string.cambiando_a, prettyModelName(fileName)))
         restartApp()
     }
 
@@ -592,7 +637,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             if (!name.endsWith(".litertlm")) {
-                _avisos.tryEmit("Eso no es un modelo .litertlm")
+                _avisos.tryEmit(ctx.getString(R.string.no_es_litertlm))
                 return@launch
             }
             val dst = modelFile(name)
@@ -612,7 +657,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                                 val pct = (copied * 100 / size).toInt()
                                 if (pct != lastPct) {
                                     lastPct = pct
-                                    _state.value = UiState.Loading("Importando $name…\n$pct %")
+                                    _state.value = UiState.Loading(Txt(R.string.importando, name, pct))
                                 }
                             }
                         }
@@ -620,23 +665,23 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 if (size > 0 && copied != size) {
                     dst.delete()
-                    _avisos.tryEmit("Copia incompleta: probá de nuevo")
+                    _avisos.tryEmit(ctx.getString(R.string.copia_incompleta))
                     _state.value = antes
                     return@launch
                 }
                 Log.i(TAG, "modelo importado: $name ($copied bytes)")
                 if (antes is UiState.Missing || antes is UiState.Failed) {
-                    _state.value = UiState.Loading("Modelo importado\nLa app se reinicia sola")
+                    _state.value = UiState.Loading(Txt(R.string.modelo_importado_reinicio))
                     restartApp()
                 } else {
                     _models.value = modelFiles()
                     _state.value = antes
-                    _avisos.tryEmit("Modelo importado: elegilo en el menú")
+                    _avisos.tryEmit(ctx.getString(R.string.modelo_importado_menu))
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "error importando modelo", e)
                 dst.delete()
-                _avisos.tryEmit("No se pudo importar el modelo")
+                _avisos.tryEmit(ctx.getString(R.string.no_se_pudo_importar))
                 _state.value = antes
             }
         }
@@ -709,21 +754,44 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             "(Seguimiento: respondé esta pregunta concreta apoyándote en tu respuesta anterior, sin volver a " +
                 "interpretar todo el análisis.) "
 
-        const val NOTA_REINICIO =
-            "Se rehízo la memoria de este chat: el modelo ya no ve las imágenes anteriores. Si querés preguntar " +
-                "por una, volvé a adjuntarla."
+        /**
+         * Para las demás interfaces, el system prompt de arriba traducido al inglés, con el idioma de la respuesta.
+         * Sin la regla de la coma decimal: no vale para inglés, chino, japonés ni hindi. El castellano es el único que
+         * pasó por el banco; este se probó en el S25 (ver docs/ANALYSIS.md).
+         */
+        fun systemPromptEn(idioma: String) =
+            "You are a medical assistant for health professionals and health-science students. Answer in $idioma, " +
+                "in a clear, professional register, without colloquialisms. When there is an image, base your answer " +
+                "on what it shows and on the question; if something cannot be read or cannot be stated with " +
+                "confidence, say so. Point out the findings that require urgent attention. You do not replace a " +
+                "professional's evaluation. Use simple Markdown: headings, bold, lists, and tables for laboratory " +
+                "values. Do not use LaTeX or formulas with the \$ sign. When you calculate a quantity (a dose, a " +
+                "total), write it without a thousands separator: 3150 mg, not 3,150 or 3.150."
 
-        const val NOTA_RESPUESTA_CORTADA = "⚠️ Respuesta cortada: el modelo empezó a repetirse."
+        const val PROMPT_SOLO_IMAGEN_EN =
+            "Analyze this image. Describe the findings in an orderly way and point out any abnormality or finding " +
+                "that requires attention."
 
-        const val NOTA_SIN_RESPUESTA =
-            "⚠️ El modelo se quedó razonando y no llegó a responder. Probá de nuevo o hacé la pregunta más concreta."
+        const val GUIA_SEGUIMIENTO_EN =
+            "(Follow-up: answer this specific question building on your previous answer, without interpreting the " +
+                "whole study again.) "
 
-        const val NOTA_BUCLE_RAZONANDO =
+        /** Nombre en inglés del idioma de cada values-xx (su R.string.codigo_idioma), para "Answer in …". */
+        private val IDIOMA_EN = mapOf(
+            "en" to "English", "pt" to "Portuguese", "fr" to "French", "de" to "German", "it" to "Italian",
+            "ru" to "Russian", "zh" to "Simplified Chinese", "ja" to "Japanese", "ar" to "Arabic", "hi" to "Hindi",
+        )
+
+        /**
+         * Las notas con que [terminar] guardaba las respuestas fallidas antes de la columna `fallida` (chats.db v1,
+         * solo en castellano). Congeladas acá a propósito: no se leen de values-es, que puede cambiar.
+         */
+        private const val DETENIDA_V1 = "Respuesta detenida."
+        private val NOTAS_DE_FALLA_V1 = setOf(
+            "⚠️ Respuesta cortada: el modelo empezó a repetirse.",
+            "⚠️ El modelo se quedó razonando y no llegó a responder. Probá de nuevo o hacé la pregunta más concreta.",
             "⚠️ El modelo se trabó razonando (repetía lo mismo) y lo corté antes de que respondiera. Probá de nuevo " +
-                "o hacé la pregunta más concreta."
-
-        private val NOTAS_DE_FALLA = setOf(
-            NOTA_RESPUESTA_CORTADA, NOTA_SIN_RESPUESTA, NOTA_BUCLE_RAZONANDO,
+                "o hacé la pregunta más concreta.",
             "⚠️ El modelo dejó de responder. Probá de nuevo.",
         )
 

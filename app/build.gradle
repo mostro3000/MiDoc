@@ -15,16 +15,50 @@ android {
         applicationId "ar.com.mt0.midoc"
         minSdk 31
         targetSdk 35
-        versionCode 2
-        versionName "0.1.0"
+        versionCode 3
+        versionName "0.2.0"
+        // Solo los idiomas de la app (res/xml/locales_config.xml): sin esto las librerías suman sus textos en
+        // decenas de idiomas, y un teléfono en uno que MiDoc no tiene vería los de Compose en ese y el resto en inglés.
+        resourceConfigurations += ['en', 'es', 'pt', 'fr', 'de', 'it', 'ru', 'zh-rCN', 'ja', 'ar', 'hi']
         ndk {
             abiFilters 'arm64-v8a'
         }
     }
 
+    // Firma de la release: keystore.properties en la raíz (storeFile, storePassword, keyAlias, keyPassword; no se
+    // versiona) o el archivo que indique -Pfirma=RUTA. Sin él, assembleRelease sale sin firmar.
+    def archivoFirma = rootProject.file(findProperty('firma') ?: 'keystore.properties')
+    signingConfigs {
+        release {
+            if (archivoFirma.exists()) {
+                def p = new Properties()
+                archivoFirma.withInputStream { p.load(it) }
+                storeFile file(p['storeFile'])
+                storePassword p['storePassword']
+                keyAlias p['keyAlias']
+                keyPassword p['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         release {
+            // Sin R8: LiteRT-LM llega por JNI y reflexión, y el APK pesa por las bibliotecas nativas, no por el dex.
             minifyEnabled false
+            if (archivoFirma.exists()) signingConfig signingConfigs.release
+            // -Pprueba: la misma release con otro paquete, para probarla en un teléfono que ya tiene la debug
+            // (las firmas son distintas: no se instala encima).
+            if (project.hasProperty('prueba')) {
+                applicationIdSuffix '.prueba'
+                versionNameSuffix '-prueba'
+            }
+        }
+    }
+
+    // La release sale como MiDoc-v<versión>.apk: el archivo que se publica en GitHub.
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == 'release') {
+            variant.outputs.all { outputFileName = "MiDoc-v${variant.versionName}.apk" }
         }
     }
 
