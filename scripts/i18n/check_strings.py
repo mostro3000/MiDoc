@@ -114,10 +114,13 @@ def check(path, base):
 
 
 def main():
-    base = load(os.path.join(RES, "values", "strings.xml"))
+    reference = os.path.join(RES, "values", "strings.xml")
+    base = load(reference)
     files = sys.argv[1:] or sorted(glob.glob(os.path.join(RES, "values-*", "strings.xml")))
     failed = False
     for f in files:
+        if os.path.samefile(f, reference):
+            continue  # the English reference itself (e.g. from a values*/ glob)
         errs = check(f, base)
         label = os.path.relpath(f)
         if errs:

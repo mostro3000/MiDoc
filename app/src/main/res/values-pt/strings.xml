@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Português (Brasil) -->
+<resources>
+    <string name="codigo_idioma">pt</string>
+    <string name="compartir_con">Perguntar ao MiDoc</string>
+
+    <string name="conversaciones">Conversas</string>
+    <string name="nueva_consulta">Nova conversa</string>
+    <string name="exportar">Exportar</string>
+    <string name="borrar">Excluir</string>
+    <string name="aviso_medico">Aviso médico</string>
+    <string name="acerca_de">Sobre o MiDoc</string>
+    <string name="idioma">Idioma</string>
+    <string name="idioma_del_sistema">Idioma do sistema</string>
+
+    <string name="seccion_modelo">MODELO</string>
+    <string name="activo">Ativo</string>
+    <string name="acelerador">Acelerador</string>
+    <string name="cpu_sin_imagenes">Na CPU não é possível analisar imagens.</string>
+    <string name="importar_modelo">Importar modelo (.litertlm)…</string>
+
+    <string name="local_100" formatted="false">100% local</string>
+    <string name="memoria_reducida">memória da conversa reduzida</string>
+    <string name="no_pudo_cargar">⚠️ não foi possível carregar %1$s</string>
+    <string name="gpu_no_cargo">⚠️ a GPU não carregou: CPU sem imagens</string>
+    <string name="no_es_compatible">⚠️ %1$s não é compatível</string>
+
+    <string name="preparando">Preparando…</string>
+    <string name="cargando_el_modelo">Carregando o modelo…</string>
+    <string name="cargando_modelo">Carregando %1$s…\nIsso leva alguns segundos</string>
+    <string name="cambiando_a">Mudando para %1$s…\nO app será reiniciado automaticamente</string>
+    <string name="importando">Importando %1$s…\n%2$d%%</string>
+    <string name="modelo_importado_reinicio">Modelo importado\nO app será reiniciado automaticamente</string>
+    <string name="sin_modelo_utilizable">Nenhum modelo utilizável</string>
+
+    <string name="exportar_conversacion">Exportar conversa</string>
+    <string name="exportar_texto">A conversa “%1$s” será salva em Downloads. O PDF inclui as imagens.</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="borrar_conversacion">Excluir conversa?</string>
+    <string name="borrar_texto">A conversa “%1$s” e suas imagens serão excluídas do celular.</string>
+
+    <string name="no_se_pudo_exportar">Não foi possível exportar</string>
+    <string name="guardado_en_descargas">Salvo em Downloads: %1$s</string>
+    <string name="compartir_archivo">Compartilhar %1$s</string>
+    <string name="no_se_pudo_abrir_imagen">Não foi possível abrir a imagem</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="one">Até %d imagem por mensagem</item>
+        <item quantity="many">Até %d imagens por mensagem</item>
+        <item quantity="other">Até %d imagens por mensagem</item>
+    </plurals>
+    <string name="cpu_no_analiza">Com o motor na CPU, não é possível analisar imagens: mude para a GPU no menu</string>
+    <string name="no_es_litertlm">Isso não é um modelo .litertlm</string>
+    <string name="copia_incompleta">Cópia incompleta: tente novamente</string>
+    <string name="modelo_importado_menu">Modelo importado: escolha-o no menu</string>
+    <string name="no_se_pudo_importar">Não foi possível importar o modelo</string>
+    <string name="nota_reinicio">A memória desta conversa foi refeita: o modelo não vê mais as imagens anteriores. Para perguntar sobre uma delas, anexe-a de novo.</string>
+
+    <string name="falta_modelo">Falta o modelo</string>
+    <string name="falta_modelo_texto">O MiDoc precisa do MedGemma 2 E4B (medgemma-2-e4b-it.litertlm, 4,7 GB). Baixe-o no Hugging Face (litert-community/medgemma-2-e4b-it-litert-lm, depois de aceitar os termos HAI-DEF) e importe-o uma única vez: depois disso, o app não usa a internet.</string>
+    <string name="importar_desde_descargas">Importar modelo de Downloads…</string>
+
+    <string name="vacio">Pergunte sobre saúde ou anexe a foto de um exame de laboratório, de uma receita ou de uma radiografia</string>
+    <string-array name="sugerencias">
+        <item>O que significa ter ferritina baixa?</item>
+        <item>Quais exames de rotina são recomendados a partir dos 50 anos?</item>
+        <item>Explique o que é a HbA1c e quais são os valores normais</item>
+    </string-array>
+
+    <string name="quitar">Remover</string>
+    <string name="razonar">Raciocínio</string>
+    <string name="razona_siempre">Com imagens, o modelo sempre raciocina</string>
+    <string name="puede_equivocarse">Pode errar · não substitui o médico</string>
+    <string name="adjuntar_imagen">Anexar imagem</string>
+    <string name="galeria">Galeria</string>
+    <string name="camara">Câmera</string>
+    <string name="preguntar_imagen">Pergunte sobre a imagem (opcional)…</string>
+    <string name="escribir_consulta">Digite sua pergunta…</string>
+    <string name="detener">Parar</string>
+    <string name="enviar">Enviar</string>
+
+    <string name="analizando_imagen">analisando a imagem…</string>
+    <string name="pensando">pensando…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="one">Raciocinando… (%d palavra)</item>
+        <item quantity="many">Raciocinando… (%d palavras)</item>
+        <item quantity="other">Raciocinando… (%d palavras)</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="one">Raciocínio (%d palavra)</item>
+        <item quantity="many">Raciocínio (%d palavras)</item>
+        <item quantity="other">Raciocínio (%d palavras)</item>
+    </plurals>
+    <string name="plegar">Recolher</string>
+    <string name="ver_razonamiento">Ver o raciocínio</string>
+    <string name="se_pausa">Se você sair do app, o modelo fica em pausa até você voltar.</string>
+    <string name="aviso_imagen">Leitura automática: pode deixar passar achados. Um “normal” do modelo não descarta nada; confirme com um profissional.</string>
+    <string name="copiar">Copiar</string>
+    <string name="terminando_anterior">⏳ Concluindo a resposta anterior em segundo plano…</string>
+    <string name="consulta_con_imagen">Pergunta com imagem</string>
+
+    <string name="respuesta_detenida">Resposta interrompida.</string>
+    <string name="nota_respuesta_cortada">⚠️ Resposta cortada: o modelo começou a se repetir.</string>
+    <string name="nota_sin_respuesta">⚠️ O modelo continuou raciocinando e não chegou a responder. Tente novamente ou faça uma pergunta mais específica.</string>
+    <string name="nota_bucle_razonando">⚠️ O modelo travou no raciocínio (ficava se repetindo) e foi interrompido antes de responder. Tente novamente ou faça uma pergunta mais específica.</string>
+
+    <string name="modelo_no_cargado">Modelo não carregado</string>
+    <string name="modelo_ocupado">O modelo ainda está ocupado com a resposta anterior; tente novamente em instantes</string>
+    <string name="mensaje_largo">A mensagem é longa demais para a memória do modelo: encurte-a.</string>
+    <string name="modelo_trabado">O modelo parou de responder. Tente novamente.</string>
+
+    <string name="acerca_texto">Perguntas sobre saúde com o MedGemma 2, o modelo de IA médica do Google, que funciona inteiramente no celular: sem internet e sem servidores. Lê texto e imagens.</string>
+    <string name="version">Versão %1$s</string>
+    <string name="imagenes_tokens">Imagens em 1120 tokens, sempre com raciocínio</string>
+    <string name="memoria_chat">Memória da conversa atual: %1$d de %2$d tokens</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="one">%d conversa salva</item>
+        <item quantity="many">%d conversas salvas</item>
+        <item quantity="other">%d conversas salvas</item>
+    </plurals>
+    <string name="no_reemplaza">Não substitui a consulta médica.</string>
+    <string name="cerrar">Fechar</string>
+
+    <string name="antes_de_usar">Antes de usar o MiDoc</string>
+    <string name="aviso_1">O MiDoc usa o MedGemma 2, um modelo de inteligência artificial. Ele pode errar, deixar passar informações importantes ou inventá-las.</string>
+    <string name="aviso_2">Não substitui a consulta, o diagnóstico nem o laudo de um profissional de saúde.</string>
+    <string name="aviso_3">Com imagens (radiografias, fotos de exames de laboratório ou da pele), pode não ver uma lesão: um “normal” do modelo não descarta nada.</string>
+    <string name="aviso_urgencia">Em caso de emergência, ligue para o número de emergência local.</string>
+    <string name="aviso_privacidad">Tudo é processado no celular: suas perguntas e imagens nunca saem do aparelho, e o app não usa a internet.</string>
+    <string name="entendido">Entendi</string>
+
+    <string name="imagen_adjunta">Imagem anexada</string>
+    <string name="imagen">Imagem</string>
+
+    <string name="export_aviso">Gerado pelo MiDoc com o MedGemma 2, um modelo de IA que funciona no celular. Pode errar e não substitui a consulta nem o laudo de um profissional.</string>
+    <string name="rol_consulta">Pergunta</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="one">[%d imagem anexada: veja o PDF]</item>
+        <item quantity="many">[%d imagens anexadas: veja o PDF]</item>
+        <item quantity="other">[%d imagens anexadas: veja o PDF]</item>
+    </plurals>
+
+    <string name="huevo_fc">FC</string>
+    <string name="huevo_lpm">bpm</string>
+    <string name="huevo_volver">toque para voltar</string>
+</resources>

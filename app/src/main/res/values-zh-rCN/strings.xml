@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简体中文（中国大陆）/ Simplified Chinese (mainland) -->
+<resources>
+    <string name="codigo_idioma">zh</string>
+
+    <string name="compartir_con">咨询 MiDoc</string>
+
+    <string name="conversaciones">对话</string>
+    <string name="nueva_consulta">新对话</string>
+    <string name="exportar">导出</string>
+    <string name="borrar">删除</string>
+    <string name="aviso_medico">医疗免责声明</string>
+    <string name="acerca_de">关于 MiDoc</string>
+    <string name="idioma">语言</string>
+    <string name="idioma_del_sistema">系统语言</string>
+
+    <string name="seccion_modelo">模型</string>
+    <string name="activo">使用中</string>
+    <string name="acelerador">加速器</string>
+    <string name="cpu_sin_imagenes">在 CPU 上无法分析图片。</string>
+    <string name="importar_modelo">导入模型（.litertlm）…</string>
+
+    <string name="local_100" formatted="false">100% 本地运行</string>
+    <string name="memoria_reducida">对话记忆已缩减</string>
+    <string name="no_pudo_cargar">⚠️ %1$s 无法加载</string>
+    <string name="gpu_no_cargo">⚠️ GPU 未能加载：使用 CPU，无法处理图片</string>
+    <string name="no_es_compatible">⚠️ %1$s 不兼容</string>
+
+    <string name="preparando">正在准备…</string>
+    <string name="cargando_el_modelo">正在加载模型…</string>
+    <string name="cargando_modelo">正在加载 %1$s…\n需要几秒钟</string>
+    <string name="cambiando_a">正在切换到 %1$s…\n应用将自动重启</string>
+    <string name="importando">正在导入 %1$s…\n%2$d%%</string>
+    <string name="modelo_importado_reinicio">模型已导入\n应用将自动重启</string>
+    <string name="sin_modelo_utilizable">没有可用的模型</string>
+
+    <string name="exportar_conversacion">导出对话</string>
+    <string name="exportar_texto">“%1$s”将保存到下载文件夹。PDF 中包含图片。</string>
+    <string name="cancelar">取消</string>
+    <string name="borrar_conversacion">删除对话？</string>
+    <string name="borrar_texto">“%1$s”及其图片将从手机中删除。</string>
+
+    <string name="no_se_pudo_exportar">导出失败</string>
+    <string name="guardado_en_descargas">已保存到下载文件夹：%1$s</string>
+    <string name="compartir_archivo">分享 %1$s</string>
+    <string name="no_se_pudo_abrir_imagen">无法打开图片</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="other">每条消息最多 %d 张图片</item>
+    </plurals>
+    <string name="cpu_no_analiza">引擎在 CPU 上运行时无法分析图片：请在菜单中切换到 GPU</string>
+    <string name="no_es_litertlm">这不是 .litertlm 模型</string>
+    <string name="copia_incompleta">复制不完整：请重试</string>
+    <string name="modelo_importado_menu">模型已导入：请在菜单中选择</string>
+    <string name="no_se_pudo_importar">无法导入模型</string>
+    <string name="nota_reinicio">此对话的记忆已重建：模型已无法看到之前的图片。如需询问其中某张图片，请重新添加。</string>
+
+    <string name="falta_modelo">缺少模型</string>
+    <string name="falta_modelo_texto">MiDoc 需要 MedGemma 2 E4B（medgemma-2-e4b-it.litertlm，4.7 GB）。请从 Hugging Face（litert-community/medgemma-2-e4b-it-litert-lm，需先接受 HAI-DEF 条款）下载，并导入一次：此后应用不使用网络。</string>
+    <string name="importar_desde_descargas">从下载文件夹导入模型…</string>
+
+    <string name="vacio">咨询健康问题，或添加化验单、处方或 X 光片的照片</string>
+    <string-array name="sugerencias">
+        <item>铁蛋白偏低是什么意思？</item>
+        <item>50 岁以后建议做哪些检查？</item>
+        <item>请解释什么是 HbA1c，以及哪些数值属于正常</item>
+    </string-array>
+
+    <string name="quitar">移除</string>
+    <string name="razonar">推理</string>
+    <string name="razona_siempre">有图片时始终推理</string>
+    <string name="puede_equivocarse">可能出错 · 不能替代医生</string>
+    <string name="adjuntar_imagen">添加图片</string>
+    <string name="galeria">相册</string>
+    <string name="camara">相机</string>
+    <string name="preguntar_imagen">就图片提问（可选）…</string>
+    <string name="escribir_consulta">输入咨询内容…</string>
+    <string name="detener">停止</string>
+    <string name="enviar">发送</string>
+
+    <string name="analizando_imagen">正在分析图片…</string>
+    <string name="pensando">思考中…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="other">推理中…（%d 个词）</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="other">推理过程（%d 个词）</item>
+    </plurals>
+    <string name="plegar">收起</string>
+    <string name="ver_razonamiento">查看推理过程</string>
+    <string name="se_pausa">离开应用后会暂停，直到您返回。</string>
+    <string name="aviso_imagen">自动判读：可能遗漏异常发现。模型给出的“正常”不能排除任何问题；请由专业人员确认。</string>
+    <string name="copiar">复制</string>
+    <string name="terminando_anterior">⏳ 正在后台完成上一条回答…</string>
+    <string name="consulta_con_imagen">图片咨询</string>
+
+    <string name="respuesta_detenida">回答已停止。</string>
+    <string name="nota_respuesta_cortada">⚠️ 回答已截断：模型开始重复内容。</string>
+    <string name="nota_sin_respuesta">⚠️ 模型一直在推理，始终没有给出回答。请重试，或把问题问得更具体。</string>
+    <string name="nota_bucle_razonando">⚠️ 模型在推理时卡住了（不断重复内容），在给出回答前已被停止。请重试，或把问题问得更具体。</string>
+
+    <string name="modelo_no_cargado">模型未加载</string>
+    <string name="modelo_ocupado">模型仍在处理上一条回答，请稍后重试</string>
+    <string name="mensaje_largo">消息过长，超出了模型的记忆容量：请缩短。</string>
+    <string name="modelo_trabado">模型已停止响应。请重试。</string>
+
+    <string name="acerca_texto">借助 Google 的医疗 AI 模型 MedGemma 2 进行健康咨询，完全在手机上运行：无需联网，也不使用服务器。可读取文字和图片。</string>
+    <string name="version">版本 %1$s</string>
+    <string name="imagenes_tokens">图片按 1120 个 token 处理，始终启用推理</string>
+    <string name="memoria_chat">当前对话记忆：%1$d / %2$d 个 token</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="other">已保存 %d 个对话</item>
+    </plurals>
+    <string name="no_reemplaza">不能替代医生问诊。</string>
+    <string name="cerrar">关闭</string>
+
+    <string name="antes_de_usar">使用 MiDoc 之前</string>
+    <string name="aviso_1">MiDoc 使用人工智能模型 MedGemma 2。它可能出错、遗漏重要信息，或编造信息。</string>
+    <string name="aviso_2">它不能替代医疗专业人员的问诊、诊断或报告。</string>
+    <string name="aviso_3">对于图片（X 光片、化验单或皮肤的照片），它可能看不出病变：模型给出的“正常”不能排除任何问题。</string>
+    <string name="aviso_urgencia">如遇紧急情况，请拨打当地的急救电话。</string>
+    <string name="aviso_privacidad">一切都在手机上运行：您的咨询内容和图片绝不会离开设备，应用也不使用网络。</string>
+    <string name="entendido">我已了解</string>
+
+    <string name="imagen_adjunta">已添加的图片</string>
+    <string name="imagen">图片</string>
+
+    <string name="export_aviso">由 MiDoc 通过 MedGemma 2（一个在手机上运行的 AI 模型）生成。它可能出错，不能替代专业人员的问诊或报告。</string>
+    <string name="rol_consulta">咨询</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="other">[已添加 %d 张图片：请查看 PDF]</item>
+    </plurals>
+
+    <string name="huevo_fc">心率</string>
+    <string name="huevo_lpm">次/分</string>
+    <string name="huevo_volver">轻触返回</string>
+</resources>

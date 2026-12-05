@@ -18,7 +18,7 @@
 
     <!-- Side menu -->
     <string name="conversaciones">Conversations</string>
-    <string name="nueva_consulta">New consultation</string>
+    <string name="nueva_consulta">New conversation</string>
     <string name="exportar">Export</string>
     <string name="borrar">Delete</string>
     <string name="aviso_medico">Medical disclaimer</string>
@@ -166,5 +166,7 @@
 
     <!-- Easter egg (a patient monitor). huevo_fc is the heart-rate label, as abbreviated on bedside monitors. -->
     <string name="huevo_fc">HR</string>
+    <!-- Unit of the heart rate on the easter-egg monitor (beats per minute), as on bedside monitors. -->
+    <string name="huevo_lpm">bpm</string>
     <string name="huevo_volver">tap to go back</string>
 </resources>

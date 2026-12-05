@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- हिन्दी / Hindi -->
+<resources>
+    <string name="codigo_idioma">hi</string>
+
+    <string name="compartir_con">MiDoc से पूछें</string>
+
+    <string name="conversaciones">बातचीत</string>
+    <string name="nueva_consulta">नई बातचीत</string>
+    <string name="exportar">एक्सपोर्ट करें</string>
+    <string name="borrar">मिटाएँ</string>
+    <string name="aviso_medico">चिकित्सा अस्वीकरण</string>
+    <string name="acerca_de">MiDoc के बारे में</string>
+    <string name="idioma">भाषा</string>
+    <string name="idioma_del_sistema">सिस्टम की भाषा</string>
+
+    <string name="seccion_modelo">मॉडल</string>
+    <string name="activo">सक्रिय</string>
+    <string name="acelerador">एक्सेलेरेटर</string>
+    <string name="cpu_sin_imagenes">CPU पर तस्वीरों का विश्लेषण नहीं किया जा सकता।</string>
+    <string name="importar_modelo">मॉडल इंपोर्ट करें (.litertlm)…</string>
+
+    <string name="local_100" formatted="false">100% डिवाइस पर</string>
+    <string name="memoria_reducida">बातचीत की याददाश्त घटाई गई</string>
+    <string name="no_pudo_cargar">⚠️ %1$s लोड नहीं हो सका</string>
+    <string name="gpu_no_cargo">⚠️ GPU लोड नहीं हुआ: CPU, बिना तस्वीरों के</string>
+    <string name="no_es_compatible">⚠️ %1$s संगत नहीं है</string>
+
+    <string name="preparando">तैयारी हो रही है…</string>
+    <string name="cargando_el_modelo">मॉडल लोड हो रहा है…</string>
+    <string name="cargando_modelo">%1$s लोड हो रहा है…\nइसमें कुछ सेकंड लगते हैं</string>
+    <string name="cambiando_a">%1$s पर स्विच हो रहा है…\nऐप अपने-आप रीस्टार्ट होगा</string>
+    <string name="importando">%1$s इंपोर्ट हो रहा है…\n%2$d%%</string>
+    <string name="modelo_importado_reinicio">मॉडल इंपोर्ट हो गया\nऐप अपने-आप रीस्टार्ट होगा</string>
+    <string name="sin_modelo_utilizable">इस्तेमाल लायक कोई मॉडल नहीं</string>
+
+    <string name="exportar_conversacion">बातचीत एक्सपोर्ट करें</string>
+    <string name="exportar_texto">“%1$s” को डाउनलोड फ़ोल्डर में सेव किया जाएगा। PDF में तस्वीरें भी शामिल होती हैं।</string>
+    <string name="cancelar">रद्द करें</string>
+    <string name="borrar_conversacion">बातचीत मिटाएँ?</string>
+    <string name="borrar_texto">“%1$s” और उसकी तस्वीरें फ़ोन से मिटा दी जाएँगी।</string>
+
+    <string name="no_se_pudo_exportar">एक्सपोर्ट नहीं हो सका</string>
+    <string name="guardado_en_descargas">डाउनलोड फ़ोल्डर में सेव किया गया: %1$s</string>
+    <string name="compartir_archivo">%1$s शेयर करें</string>
+    <string name="no_se_pudo_abrir_imagen">तस्वीर नहीं खुल सकी</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="one">हर मैसेज में ज़्यादा से ज़्यादा %d तस्वीर</item>
+        <item quantity="other">हर मैसेज में ज़्यादा से ज़्यादा %d तस्वीरें</item>
+    </plurals>
+    <string name="cpu_no_analiza">इंजन के CPU पर चलते समय तस्वीरों का विश्लेषण नहीं हो सकता: मेन्यू में GPU पर स्विच करें</string>
+    <string name="no_es_litertlm">यह .litertlm मॉडल नहीं है</string>
+    <string name="copia_incompleta">कॉपी अधूरी रह गई: फिर से कोशिश करें</string>
+    <string name="modelo_importado_menu">मॉडल इंपोर्ट हो गया: इसे मेन्यू में चुनें</string>
+    <string name="no_se_pudo_importar">मॉडल इंपोर्ट नहीं हो सका</string>
+    <string name="nota_reinicio">इस बातचीत की याददाश्त फिर से बनाई गई: मॉडल अब पिछली तस्वीरें नहीं देख सकता। किसी तस्वीर के बारे में पूछने के लिए उसे फिर से जोड़ें।</string>
+
+    <string name="falta_modelo">मॉडल मौजूद नहीं है</string>
+    <string name="falta_modelo_texto">MiDoc को MedGemma 2 E4B (medgemma-2-e4b-it.litertlm, 4.7 GB) चाहिए। इसे Hugging Face (litert-community/medgemma-2-e4b-it-litert-lm, HAI-DEF की शर्तें स्वीकार करने के बाद) से डाउनलोड करें और एक बार इंपोर्ट करें: उसके बाद ऐप इंटरनेट का इस्तेमाल नहीं करता।</string>
+    <string name="importar_desde_descargas">डाउनलोड फ़ोल्डर से मॉडल इंपोर्ट करें…</string>
+
+    <string name="vacio">स्वास्थ्य के बारे में पूछें या लैब रिपोर्ट, दवा के पर्चे या एक्स-रे की फ़ोटो जोड़ें</string>
+    <string-array name="sugerencias">
+        <item>फ़ेरिटिन कम होने का क्या मतलब है?</item>
+        <item>50 साल की उम्र से कौन-सी जाँचें कराने की सलाह दी जाती है?</item>
+        <item>समझाइए कि HbA1c क्या है और कौन-से मान सामान्य होते हैं</item>
+    </string-array>
+
+    <string name="quitar">हटाएँ</string>
+    <string name="razonar">तर्क</string>
+    <string name="razona_siempre">तस्वीरों के साथ यह हमेशा तर्क करता है</string>
+    <string name="puede_equivocarse">गलती कर सकता है · डॉक्टर का विकल्प नहीं</string>
+    <string name="adjuntar_imagen">तस्वीर जोड़ें</string>
+    <string name="galeria">गैलरी</string>
+    <string name="camara">कैमरा</string>
+    <string name="preguntar_imagen">तस्वीर के बारे में पूछें (वैकल्पिक)…</string>
+    <string name="escribir_consulta">अपना सवाल लिखें…</string>
+    <string name="detener">रोकें</string>
+    <string name="enviar">भेजें</string>
+
+    <string name="analizando_imagen">तस्वीर का विश्लेषण हो रहा है…</string>
+    <string name="pensando">सोच रहा है…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="one">तर्क कर रहा है… (%d शब्द)</item>
+        <item quantity="other">तर्क कर रहा है… (%d शब्द)</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="one">तर्क (%d शब्द)</item>
+        <item quantity="other">तर्क (%d शब्द)</item>
+    </plurals>
+    <string name="plegar">छोटा करें</string>
+    <string name="ver_razonamiento">तर्क देखें</string>
+    <string name="se_pausa">ऐप से बाहर जाने पर यह आपके लौटने तक रुका रहता है।</string>
+    <string name="aviso_imagen">स्वचालित विश्लेषण: इसमें असामान्यताएँ छूट सकती हैं। मॉडल का “सामान्य” कहना किसी भी समस्या को खारिज नहीं करता; किसी पेशेवर से इसकी पुष्टि कराएँ।</string>
+    <string name="copiar">कॉपी करें</string>
+    <string name="terminando_anterior">⏳ पिछला जवाब बैकग्राउंड में पूरा हो रहा है…</string>
+    <string name="consulta_con_imagen">तस्वीर के साथ सवाल</string>
+
+    <string name="respuesta_detenida">जवाब रोक दिया गया।</string>
+    <string name="nota_respuesta_cortada">⚠️ जवाब बीच में काट दिया गया: मॉडल खुद को दोहराने लगा था।</string>
+    <string name="nota_sin_respuesta">⚠️ मॉडल तर्क ही करता रहा और जवाब तक नहीं पहुँचा। फिर से कोशिश करें या सवाल को और सटीक बनाएँ।</string>
+    <string name="nota_bucle_razonando">⚠️ मॉडल तर्क करते हुए अटक गया (वही बात बार-बार दोहराता रहा) और जवाब देने से पहले उसे रोक दिया गया। फिर से कोशिश करें या सवाल को और सटीक बनाएँ।</string>
+
+    <string name="modelo_no_cargado">मॉडल लोड नहीं हुआ है</string>
+    <string name="modelo_ocupado">मॉडल अभी भी पिछले जवाब में व्यस्त है; थोड़ी देर बाद फिर से कोशिश करें</string>
+    <string name="mensaje_largo">मैसेज मॉडल की याददाश्त के लिए बहुत लंबा है: इसे छोटा करें।</string>
+    <string name="modelo_trabado">मॉडल ने जवाब देना बंद कर दिया। फिर से कोशिश करें।</string>
+
+    <string name="acerca_texto">Google के मेडिकल AI मॉडल MedGemma 2 से स्वास्थ्य के बारे में सवाल पूछें, जो पूरी तरह फ़ोन पर चलता है: न इंटरनेट, न सर्वर। यह टेक्स्ट और तस्वीरें पढ़ सकता है।</string>
+    <string name="version">वर्शन %1$s</string>
+    <string name="imagenes_tokens">तस्वीरें 1120 टोकन पर, हमेशा तर्क के साथ</string>
+    <string name="memoria_chat">मौजूदा बातचीत की याददाश्त: %2$d में से %1$d टोकन</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="one">%d सेव की गई बातचीत</item>
+        <item quantity="other">%d सेव की गई बातचीत</item>
+    </plurals>
+    <string name="no_reemplaza">यह डॉक्टर से परामर्श की जगह नहीं ले सकता।</string>
+    <string name="cerrar">बंद करें</string>
+
+    <string name="antes_de_usar">MiDoc इस्तेमाल करने से पहले</string>
+    <string name="aviso_1">MiDoc, MedGemma 2 का इस्तेमाल करता है, जो एक आर्टिफ़िशियल इंटेलिजेंस (AI) मॉडल है। यह गलती कर सकता है, ज़रूरी जानकारी छोड़ सकता है या मनगढ़ंत जानकारी दे सकता है।</string>
+    <string name="aviso_2">यह किसी स्वास्थ्य पेशेवर के परामर्श, निदान या रिपोर्ट की जगह नहीं ले सकता।</string>
+    <string name="aviso_3">तस्वीरों (एक्स-रे, लैब रिपोर्ट या त्वचा की फ़ोटो) में हो सकता है कि यह कोई असामान्यता न देख पाए: मॉडल का “सामान्य” कहना किसी भी समस्या को खारिज नहीं करता।</string>
+    <string name="aviso_urgencia">आपात स्थिति में अपने स्थानीय आपातकालीन नंबर पर कॉल करें।</string>
+    <string name="aviso_privacidad">सब कुछ फ़ोन पर ही चलता है: आपके सवाल और तस्वीरें कभी डिवाइस से बाहर नहीं जातीं, और ऐप इंटरनेट का इस्तेमाल नहीं करता।</string>
+    <string name="entendido">ठीक है</string>
+
+    <string name="imagen_adjunta">जोड़ी गई तस्वीर</string>
+    <string name="imagen">तस्वीर</string>
+
+    <string name="export_aviso">MiDoc द्वारा MedGemma 2 की मदद से तैयार किया गया, जो फ़ोन पर चलने वाला एक AI मॉडल है। यह गलती कर सकता है और किसी पेशेवर के परामर्श या रिपोर्ट की जगह नहीं ले सकता।</string>
+    <string name="rol_consulta">सवाल</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="one">[%d जोड़ी गई तस्वीर: PDF देखें]</item>
+        <item quantity="other">[%d जोड़ी गई तस्वीरें: PDF देखें]</item>
+    </plurals>
+
+    <string name="huevo_fc">HR</string>
+    <string name="huevo_lpm">bpm</string>
+    <string name="huevo_volver">वापस जाने के लिए टैप करें</string>
+</resources>

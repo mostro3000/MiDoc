@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日本語 / Japanese -->
+<resources>
+    <string name="codigo_idioma">ja</string>
+
+    <string name="compartir_con">MiDoc に質問</string>
+
+    <string name="conversaciones">会話</string>
+    <string name="nueva_consulta">新しい会話</string>
+    <string name="exportar">エクスポート</string>
+    <string name="borrar">削除</string>
+    <string name="aviso_medico">医療上の免責事項</string>
+    <string name="acerca_de">MiDoc について</string>
+    <string name="idioma">言語</string>
+    <string name="idioma_del_sistema">システムの言語</string>
+
+    <string name="seccion_modelo">モデル</string>
+    <string name="activo">使用中</string>
+    <string name="acelerador">アクセラレータ</string>
+    <string name="cpu_sin_imagenes">CPU では画像を解析できません。</string>
+    <string name="importar_modelo">モデルをインポート（.litertlm）…</string>
+
+    <string name="local_100" formatted="false">100% 端末内で動作</string>
+    <string name="memoria_reducida">会話の記憶を縮小済み</string>
+    <string name="no_pudo_cargar">⚠️ %1$s を読み込めませんでした</string>
+    <string name="gpu_no_cargo">⚠️ GPU を読み込めませんでした：CPU で動作（画像なし）</string>
+    <string name="no_es_compatible">⚠️ %1$s は互換性がありません</string>
+
+    <string name="preparando">準備中…</string>
+    <string name="cargando_el_modelo">モデルを読み込み中…</string>
+    <string name="cargando_modelo">%1$s を読み込み中…\n数秒かかります</string>
+    <string name="cambiando_a">%1$s に切り替え中…\nアプリは自動的に再起動します</string>
+    <string name="importando">%1$s をインポート中…\n%2$d%%</string>
+    <string name="modelo_importado_reinicio">モデルをインポートしました\nアプリは自動的に再起動します</string>
+    <string name="sin_modelo_utilizable">使用できるモデルがありません</string>
+
+    <string name="exportar_conversacion">会話をエクスポート</string>
+    <string name="exportar_texto">「%1$s」をダウンロードフォルダに保存します。PDF には画像も含まれます。</string>
+    <string name="cancelar">キャンセル</string>
+    <string name="borrar_conversacion">会話を削除しますか？</string>
+    <string name="borrar_texto">「%1$s」とその画像が端末から削除されます。</string>
+
+    <string name="no_se_pudo_exportar">エクスポートできませんでした</string>
+    <string name="guardado_en_descargas">ダウンロードに保存しました：%1$s</string>
+    <string name="compartir_archivo">%1$s を共有</string>
+    <string name="no_se_pudo_abrir_imagen">画像を開けませんでした</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="other">画像は 1 つのメッセージにつき %d 枚までです</item>
+    </plurals>
+    <string name="cpu_no_analiza">エンジンが CPU で動作している間は画像を解析できません：メニューで GPU に切り替えてください</string>
+    <string name="no_es_litertlm">これは .litertlm モデルではありません</string>
+    <string name="copia_incompleta">コピーが不完全です：もう一度お試しください</string>
+    <string name="modelo_importado_menu">モデルをインポートしました：メニューで選択してください</string>
+    <string name="no_se_pudo_importar">モデルをインポートできませんでした</string>
+    <string name="nota_reinicio">この会話の記憶を再構築しました：モデルには以前の画像が見えなくなっています。画像について質問するには、もう一度添付してください。</string>
+
+    <string name="falta_modelo">モデルがありません</string>
+    <string name="falta_modelo_texto">MiDoc には MedGemma 2 E4B（medgemma-2-e4b-it.litertlm、4.7 GB）が必要です。Hugging Face（litert-community/medgemma-2-e4b-it-litert-lm、HAI-DEF の規約への同意が必要）からダウンロードし、一度だけインポートしてください：その後、アプリはインターネットを使用しません。</string>
+    <string name="importar_desde_descargas">ダウンロードからモデルをインポート…</string>
+
+    <string name="vacio">健康について質問するか、検査結果、処方箋、レントゲンの写真を添付してください</string>
+    <string-array name="sugerencias">
+        <item>フェリチンが低いとはどういう意味ですか？</item>
+        <item>50 歳からはどんな検診が勧められますか？</item>
+        <item>HbA1c とは何か、どの値が正常かを説明してください</item>
+    </string-array>
+
+    <string name="quitar">取り除く</string>
+    <string name="razonar">推論</string>
+    <string name="razona_siempre">画像があるときは常に推論します</string>
+    <string name="puede_equivocarse">間違うことがあります · 医師の代わりにはなりません</string>
+    <string name="adjuntar_imagen">画像を添付</string>
+    <string name="galeria">ギャラリー</string>
+    <string name="camara">カメラ</string>
+    <string name="preguntar_imagen">画像について質問（任意）…</string>
+    <string name="escribir_consulta">質問を入力…</string>
+    <string name="detener">停止</string>
+    <string name="enviar">送信</string>
+
+    <string name="analizando_imagen">画像を解析中…</string>
+    <string name="pensando">考え中…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="other">推論中…（%d 語）</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="other">推論（%d 語）</item>
+    </plurals>
+    <string name="plegar">折りたたむ</string>
+    <string name="ver_razonamiento">推論を表示</string>
+    <string name="se_pausa">アプリを離れると、戻るまで一時停止します。</string>
+    <string name="aviso_imagen">自動での読み取りのため、所見を見落とすことがあります。モデルの「正常」は、何かを除外する根拠にはなりません。専門家に確認してもらってください。</string>
+    <string name="copiar">コピー</string>
+    <string name="terminando_anterior">⏳ 前の回答をバックグラウンドで仕上げています…</string>
+    <string name="consulta_con_imagen">画像付きの質問</string>
+
+    <string name="respuesta_detenida">回答を停止しました。</string>
+    <string name="nota_respuesta_cortada">⚠️ 回答を打ち切りました：モデルが同じ内容を繰り返し始めました。</string>
+    <string name="nota_sin_respuesta">⚠️ モデルは推論を続けたまま、回答しませんでした。もう一度お試しいただくか、質問をより具体的にしてください。</string>
+    <string name="nota_bucle_razonando">⚠️ モデルが推論中に行き詰まり（同じ内容を繰り返していました）、回答する前に停止されました。もう一度お試しいただくか、質問をより具体的にしてください。</string>
+
+    <string name="modelo_no_cargado">モデルが読み込まれていません</string>
+    <string name="modelo_ocupado">モデルはまだ前の回答を処理中です。しばらくしてからもう一度お試しください</string>
+    <string name="mensaje_largo">メッセージが長すぎて、モデルの記憶に収まりません：短くしてください。</string>
+    <string name="modelo_trabado">モデルが応答しなくなりました。もう一度お試しください。</string>
+
+    <string name="acerca_texto">Google の医療 AI モデル MedGemma 2 で健康に関する質問ができます。すべて端末内で動作し、インターネットもサーバーも使いません。テキストと画像を読み取れます。</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="imagenes_tokens">画像は 1120 トークンで処理、常に推論あり</string>
+    <string name="memoria_chat">現在の会話の記憶：%1$d / %2$d トークン</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="other">保存済みの会話 %d 件</item>
+    </plurals>
+    <string name="no_reemplaza">医師の診察の代わりにはなりません。</string>
+    <string name="cerrar">閉じる</string>
+
+    <string name="antes_de_usar">MiDoc をご利用になる前に</string>
+    <string name="aviso_1">MiDoc は人工知能モデル MedGemma 2 を使用しています。誤った内容を示したり、重要な情報を見落としたり、事実でない情報を作り出したりすることがあります。</string>
+    <string name="aviso_2">医療専門職による診察、診断、報告書の代わりにはなりません。</string>
+    <string name="aviso_3">画像（レントゲン、検査結果や皮膚の写真）では病変を見落とすことがあります：モデルの「正常」は、何かを除外する根拠にはなりません。</string>
+    <string name="aviso_urgencia">緊急時は、お住まいの地域の緊急通報番号に電話してください。</string>
+    <string name="aviso_privacidad">すべて端末内で動作します：質問や画像が端末の外に出ることはなく、アプリはインターネットを使用しません。</string>
+    <string name="entendido">了解しました</string>
+
+    <string name="imagen_adjunta">添付画像</string>
+    <string name="imagen">画像</string>
+
+    <string name="export_aviso">MiDoc が MedGemma 2（端末上で動作する AI モデル）を使って生成しました。誤りを含むことがあり、専門家による診察や報告書の代わりにはなりません。</string>
+    <string name="rol_consulta">質問</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="other">[添付画像 %d 枚：PDF を参照]</item>
+    </plurals>
+
+    <string name="huevo_fc">HR</string>
+    <string name="huevo_lpm">bpm</string>
+    <string name="huevo_volver">タップして戻る</string>
+</resources>

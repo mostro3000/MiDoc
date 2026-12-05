@@ -140,5 +140,6 @@
     </plurals>
 
     <string name="huevo_fc">FC</string>
+    <string name="huevo_lpm">lpm</string>
     <string name="huevo_volver">tocá para volver</string>
 </resources>

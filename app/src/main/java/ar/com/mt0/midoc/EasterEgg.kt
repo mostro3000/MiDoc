@@ -183,6 +183,7 @@ object EasterEgg {
         // Rótulos en el idioma de la app (FC es HR en inglés, ЧСС en ruso...).
         private val rotuloModelo = "  · MedGemma 2 · " + ctx.getString(R.string.local_100)
         private val rotuloFc = ctx.getString(R.string.huevo_fc)
+        private val rotuloLpm = ctx.getString(R.string.huevo_lpm)
         private val rng = Random()
         private val startNanos = System.nanoTime()
         private val density = resources.displayMetrics.density
@@ -476,7 +477,7 @@ object EasterEgg {
             texto.clearShadowLayer()
             texto.typeface = Typeface.MONOSPACE
             texto.textSize = dp(10f)
-            canvas.drawText("lpm", cx, panel.top + alto * 0.51f, texto)
+            canvas.drawText(rotuloLpm, cx, panel.top + alto * 0.51f, texto)
 
             texto.textAlign = Paint.Align.LEFT
             texto.textSize = dp(11f)

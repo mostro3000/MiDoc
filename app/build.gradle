@@ -46,13 +46,15 @@ android {
             // Sin R8: LiteRT-LM llega por JNI y reflexión, y el APK pesa por las bibliotecas nativas, no por el dex.
             minifyEnabled false
             if (archivoFirma.exists()) signingConfig signingConfigs.release
-            // -Pprueba: la misma release con otro paquete, para probarla en un teléfono que ya tiene la debug
-            // (las firmas son distintas: no se instala encima).
-            if (project.hasProperty('prueba')) {
-                applicationIdSuffix '.prueba'
-                versionNameSuffix '-prueba'
-            }
         }
+    }
+
+    // -Pprueba: la misma app con otro paquete (ar.com.mt0.midoc.prueba), para probar en un teléfono que ya tiene
+    // MiDoc sin tocarla: con otra firma no se instala encima, y la copia tiene su propio historial (vacío).
+    if (project.hasProperty('prueba')) {
+        buildTypes.all { tipo -> tipo.applicationIdSuffix = '.prueba' }
+        // MiDoc-v0.2.0-prueba.apk: que no se confunda con el APK que se publica.
+        buildTypes.release.versionNameSuffix = '-prueba'
     }
 
     // La release sale como MiDoc-v<versión>.apk: el archivo que se publica en GitHub.
