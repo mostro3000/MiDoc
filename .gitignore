@@ -1,0 +1,35 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+
+# Signing material never goes into the repository
+*.jks
+*.keystore
+keystore.properties
+
+# The MedGemma model is not distributed with the source (4.7 GB, Health AI Developer Foundations terms)
+dist/
+*.litertlm
+
+# Private working notes (the public documentation is README.md and docs/)
+/CLAUDE.md
+/ANALISIS.md
+
+# Raw bench and vision-test outputs from a personal phone; reviewed results are added explicitly
+/scripts/banco/resultados/
+/scripts/prueba_vision/resultados/
+
+# Icon studies: they compare MiDoc with the author's other, unpublished apps. The final icon is the
+# vector drawables in app/src/main/res/drawable/.
+/scripts/icono/
+
+# Claude Code worktrees and local settings
+.claude/

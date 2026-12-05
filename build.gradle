@@ -1,0 +1,14 @@
+// Mismo toolchain que ../IA (ver su CLAUDE.md): litertlm 0.20.x viene compilado para Java 25
+// (class file 69) y el D8 de AGP 8.6 no lo dexa → R8/D8 más nuevo forzado acá.
+buildscript {
+    repositories { google() }
+    dependencies { classpath 'com.android.tools:r8:8.13.25' }
+}
+
+plugins {
+    // AGP 8.6.1: litertlm → litert-api 2.4.x → lifecycle 2.10 / compose 1.9 exigen AGP ≥ 8.6, y 8.6.x
+    // es la última que corre con el gradle 8.7 del sistema.
+    id 'com.android.application' version '8.6.1' apply false
+    id 'org.jetbrains.kotlin.android' version '2.3.21' apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.3.21' apply false
+}

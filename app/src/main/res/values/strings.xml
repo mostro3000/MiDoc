@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiDoc</string>
+    <string name="compartir_con">Preguntarle a MiDoc</string>
+    <!-- Huevo de pascua -->
+    <string name="huevo_volver">tocá para volver</string>
+</resources>

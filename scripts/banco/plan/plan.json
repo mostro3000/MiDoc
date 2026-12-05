@@ -1,0 +1,618 @@
+{
+ "tests": [
+  {
+   "id": "digits_short",
+   "system": "Sos un asistente preciso. Cuando te piden copiar datos, los copiás carácter por carácter, sin cambiar, agregar ni omitir nada.",
+   "text": "Lista de valores:\n1. DNI 17.994.000\n2. Registro 5460060\n3. Valor 515,65\n4. DNI 16.887.842\n5. Registro 3846093\n6. Valor 917,76\n7. DNI 38.226.991\n8. Registro 9706110\n9. Valor 561,93\n10. DNI 42.944.036\n11. Registro 9940186\n12. Valor 452,30\n13. DNI 10.170.110\n14. Registro 1454318\n15. Valor 114,36\n16. DNI 16.580.132\n17. Registro 7643956\n18. Valor 12,87\n19. DNI 42.902.585\n20. Registro 5371957\n21. Valor 216,50\n22. DNI 26.878.758\n23. Registro 5932730\n24. Valor 952,45\n25. DNI 35.256.051\n26. Registro 8716569\n27. Valor 654,09\n28. DNI 32.843.493\n29. Registro 1604328\n30. Valor 571,68\n\nCopiá la lista de valores de arriba exactamente como está: una línea por valor, con el mismo número de orden, la misma etiqueta y el mismo formato (puntos y comas incluidos). No agregues nada más.",
+   "maxOut": 800,
+   "topK": 1,
+   "topP": 1.0,
+   "temperature": 0.1,
+   "seed": 7
+  },
+  {
+   "id": "digits_long",
+   "system": "Sos un asistente preciso. Cuando te piden copiar datos, los copiás carácter por carácter, sin cambiar, agregar ni omitir nada.",
+   "text": "Historia clínica (resumen):\n\nEvolución, nota 1. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 2. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 3. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 4. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 5. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 6. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 7. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 8. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 9. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 10. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 11. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 12. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 13. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 14. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 15. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 16. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nLista de valores:\n1. DNI 17.994.000\n2. Registro 5460060\n3. Valor 515,65\n4. DNI 16.887.842\n5. Registro 3846093\n6. Valor 917,76\n7. DNI 38.226.991\n8. Registro 9706110\n9. Valor 561,93\n10. DNI 42.944.036\n11. Registro 9940186\n12. Valor 452,30\n13. DNI 10.170.110\n14. Registro 1454318\n15. Valor 114,36\n16. DNI 16.580.132\n17. Registro 7643956\n18. Valor 12,87\n19. DNI 42.902.585\n20. Registro 5371957\n21. Valor 216,50\n22. DNI 26.878.758\n23. Registro 5932730\n24. Valor 952,45\n25. DNI 35.256.051\n26. Registro 8716569\n27. Valor 654,09\n28. DNI 32.843.493\n29. Registro 1604328\n30. Valor 571,68\n\nCopiá la lista de valores de arriba exactamente como está: una línea por valor, con el mismo número de orden, la misma etiqueta y el mismo formato (puntos y comas incluidos). No agregues nada más.",
+   "maxOut": 800,
+   "topK": 1,
+   "topP": 1.0,
+   "temperature": 0.1,
+   "seed": 7
+  },
+  {
+   "id": "digits_xl",
+   "system": "Sos un asistente preciso. Cuando te piden copiar datos, los copiás carácter por carácter, sin cambiar, agregar ni omitir nada.",
+   "text": "Historia clínica (resumen):\n\nEvolución, nota 1. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 2. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 3. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 4. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 5. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 6. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 7. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 8. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 9. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 10. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 11. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 12. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 13. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 14. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 15. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 16. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 17. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 18. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 19. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 20. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 21. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 22. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 23. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 24. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 25. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 26. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 27. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 28. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 29. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 30. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 31. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 32. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 33. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 34. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 35. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 36. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 37. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 38. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 39. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 40. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 41. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 42. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 43. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 44. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nLista de valores:\n1. DNI 17.994.000\n2. Registro 5460060\n3. Valor 515,65\n4. DNI 16.887.842\n5. Registro 3846093\n6. Valor 917,76\n7. DNI 38.226.991\n8. Registro 9706110\n9. Valor 561,93\n10. DNI 42.944.036\n11. Registro 9940186\n12. Valor 452,30\n13. DNI 10.170.110\n14. Registro 1454318\n15. Valor 114,36\n16. DNI 16.580.132\n17. Registro 7643956\n18. Valor 12,87\n19. DNI 42.902.585\n20. Registro 5371957\n21. Valor 216,50\n22. DNI 26.878.758\n23. Registro 5932730\n24. Valor 952,45\n25. DNI 35.256.051\n26. Registro 8716569\n27. Valor 654,09\n28. DNI 32.843.493\n29. Registro 1604328\n30. Valor 571,68\n\nCopiá la lista de valores de arriba exactamente como está: una línea por valor, con el mismo número de orden, la misma etiqueta y el mismo formato (puntos y comas incluidos). No agregues nada más.",
+   "maxOut": 800,
+   "topK": 1,
+   "topP": 1.0,
+   "temperature": 0.1,
+   "seed": 7
+  },
+  {
+   "id": "hemograma",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Interpretá este análisis de laboratorio: qué valores están fuera de rango, qué cuadros sugieren en conjunto y qué estudios o consultas convendría hacer.",
+   "image": "hemograma.jpg",
+   "maxOut": 1500,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "rx",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx.jpg",
+   "maxOut": 1500,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "rx_card",
+   "system": "",
+   "text": "Describe this X-ray",
+   "image": "rx.jpg",
+   "maxOut": 1024,
+   "topK": 64,
+   "topP": 0.95,
+   "temperature": 1.0,
+   "seed": 7
+  },
+  {
+   "id": "rx_card_s11",
+   "system": "",
+   "text": "Describe this X-ray",
+   "image": "rx.jpg",
+   "maxOut": 1024,
+   "topK": 64,
+   "topP": 0.95,
+   "temperature": 1.0,
+   "seed": 11
+  },
+  {
+   "id": "rx_card_s23",
+   "system": "",
+   "text": "Describe this X-ray",
+   "image": "rx.jpg",
+   "maxOut": 1024,
+   "topK": 64,
+   "topP": 0.95,
+   "temperature": 1.0,
+   "seed": 23
+  },
+  {
+   "id": "rx_card_es",
+   "system": "",
+   "text": "Describí esta radiografía.",
+   "image": "rx.jpg",
+   "maxOut": 1024,
+   "topK": 64,
+   "topP": 0.95,
+   "temperature": 1.0,
+   "seed": 7
+  },
+  {
+   "id": "rx_s11",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx.jpg",
+   "maxOut": 1500,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 11
+  },
+  {
+   "id": "rx_s23",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx.jpg",
+   "maxOut": 1500,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 23
+  },
+  {
+   "id": "rx_rgb",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx_rgb.jpg",
+   "maxOut": 1500,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "rx_think",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx.jpg",
+   "maxOut": 3000,
+   "think": true,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "normal_think",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx_normal.jpg",
+   "maxOut": 3000,
+   "think": true,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "conv_2img",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 3000,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "image": "hemograma.jpg",
+     "text": "Interpretá este análisis de laboratorio: qué valores están fuera de rango, qué cuadros sugieren en conjunto y qué estudios o consultas convendría hacer.",
+     "think": true
+    },
+    {
+     "text": "¿Cuál es el valor exacto de la hemoglobina y el del VCM? Respondé solo con los dos valores.",
+     "think": false
+    },
+    {
+     "image": "rx.jpg",
+     "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "think_filter",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 3000,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "filterThought": true,
+   "turns": [
+    {
+     "image": "rx.jpg",
+     "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+     "think": true
+    },
+    {
+     "text": "Resumí en una oración el hallazgo principal.",
+     "think": false
+    }
+   ]
+  },
+  {
+   "id": "digits_app",
+   "system": "Sos un asistente preciso. Cuando te piden copiar datos, los copiás carácter por carácter, sin cambiar, agregar ni omitir nada.",
+   "text": "Historia clínica (resumen):\n\nEvolución, nota 1. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 2. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 3. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 4. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 5. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 6. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 7. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 8. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 9. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 10. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 11. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 12. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 13. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 14. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 15. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 16. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nLista de valores:\n1. DNI 17.994.000\n2. Registro 5460060\n3. Valor 515,65\n4. DNI 16.887.842\n5. Registro 3846093\n6. Valor 917,76\n7. DNI 38.226.991\n8. Registro 9706110\n9. Valor 561,93\n10. DNI 42.944.036\n11. Registro 9940186\n12. Valor 452,30\n13. DNI 10.170.110\n14. Registro 1454318\n15. Valor 114,36\n16. DNI 16.580.132\n17. Registro 7643956\n18. Valor 12,87\n19. DNI 42.902.585\n20. Registro 5371957\n21. Valor 216,50\n22. DNI 26.878.758\n23. Registro 5932730\n24. Valor 952,45\n25. DNI 35.256.051\n26. Registro 8716569\n27. Valor 654,09\n28. DNI 32.843.493\n29. Registro 1604328\n30. Valor 571,68\n\nCopiá la lista de valores de arriba exactamente como está: una línea por valor, con el mismo número de orden, la misma etiqueta y el mismo formato (puntos y comas incluidos). No agregues nada más.",
+   "maxOut": 800,
+   "penalties": "app",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "fill",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 60,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "turns": [],
+   "text": "-",
+   "fill": {
+    "text": "Historia clínica (resumen):\n\nEvolución, nota 1. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nEvolución, nota 2. Al examen físico se encuentra lúcido, orientado, hemodinámicamente estable, con leve palidez cutánea y mucosa. La auscultación cardíaca muestra ruidos regulares, sin soplos agregados; la respiratoria, murmullo vesicular conservado en ambos campos sin ruidos agregados. El abdomen es blando, depresible e indoloro, sin visceromegalias palpables. No se observan edemas en miembros inferiores y los pulsos periféricos están presentes y simétricos.\n\nEvolución, nota 3. Se solicitan estudios de laboratorio completos, que se realizan en ayunas, y se indica control de la presión arterial en domicilio con registro escrito durante dos semanas. Se conversa con el paciente sobre la importancia de la adherencia al tratamiento, la reducción del consumo de sal y la actividad física regular adaptada a su tolerancia. Se pautan los signos de alarma ante los cuales debe consultar de inmediato y se acuerda una nueva visita con los resultados.\n\nEvolución, nota 4. En la consulta de seguimiento trae los resultados y el registro domiciliario de presión, que muestra cifras en su mayoría dentro de los objetivos, con algunos valores elevados por la mañana. Refiere que el cansancio persiste, aunque con menor intensidad, y que mejoró el descanso nocturno tras ajustar los horarios. Se revisan junto al paciente los hallazgos y se explican las posibles causas, así como los pasos siguientes para completar la evaluación.\n\nEvolución, nota 5. Se decide derivar a gastroenterología para evaluación endoscópica, dado el contexto clínico, y a nutrición para un plan alimentario acorde. Se inicia suplementación por vía oral con indicaciones precisas sobre la forma de tomarla y los efectos adversos esperables, y se programa un control analítico para valorar la respuesta. Se deja constancia del consentimiento del paciente para cada uno de los estudios propuestos.\n\nEvolución, nota 6. Durante la evolución no presenta complicaciones. Los controles posteriores muestran mejoría clínica sostenida, con mayor tolerancia al ejercicio y desaparición de los mareos. Se mantiene el seguimiento conjunto con los especialistas intervinientes y se refuerzan las pautas de cuidado. El paciente comprende las indicaciones, manifiesta conformidad con el plan y se compromete a concurrir a los controles programados.\n\nEvolución, nota 7. Paciente de sexo masculino que consulta por cansancio progresivo de varios meses de evolución, con disnea ante esfuerzos moderados y episodios aislados de mareo al incorporarse. Refiere buena tolerancia a la dieta, sin pérdida de peso significativa ni fiebre. Niega dolor torácico, palpitaciones o síncope. Como antecedentes menciona hipertensión arterial tratada desde hace años y un episodio de gastritis que no requirió internación. No fuma desde hace más de una década y consume alcohol en forma ocasional.\n\nNo comentes el texto: respondé solamente «recibido».",
+    "max": 40
+   }
+  },
+  {
+   "id": "tk_conv_true",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+   "maxOut": 1500,
+   "think": true,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "tk_conv_true_msg_false",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": true,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": false
+    }
+   ]
+  },
+  {
+   "id": "tk_conv_false_msg_true",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": false,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "tk_conv_null_msg_true",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "thinkConv": "null",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "tk_conv_null_msg_false",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "thinkConv": "null",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": false
+    }
+   ]
+  },
+  {
+   "id": "tk_conv_null",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+   "maxOut": 1500,
+   "thinkConv": "null",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "tk2_ngram",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": false,
+   "penalties": "app",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "tk2_maxout",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": false,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": true,
+     "maxOutMsg": 3584
+    }
+   ]
+  },
+  {
+   "id": "tk2_turn2",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": false,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": false
+    },
+    {
+     "text": "¿Y si pesara 50 kg? Respondé en una línea.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "tk2_onoff",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": false,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": true
+    },
+    {
+     "text": "¿Y si pesara 50 kg? Respondé en una línea.",
+     "think": false
+    },
+    {
+     "text": "¿Y si pesara 30 kg? Respondé en una línea.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "tk2_img",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 3000,
+   "think": false,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "image": "rx.jpg",
+     "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+     "think": true
+    }
+   ]
+  },
+  {
+   "id": "tk2_app",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 3000,
+   "think": false,
+   "penalties": "app",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "¿Qué significa tener la ferritina baja?",
+     "think": false,
+     "maxOutMsg": 2048
+    },
+    {
+     "image": "rx.jpg",
+     "text": "Radiografía de tórax de un adulto con fiebre y tos de 5 días. ¿Qué ves?",
+     "think": true,
+     "maxOutMsg": 3584
+    }
+   ]
+  },
+  {
+   "id": "tb_b64",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+   "maxOut": 1500,
+   "think": true,
+   "budget": 64,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7
+  },
+  {
+   "id": "tb_b256_2t",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "maxOut": 1500,
+   "think": true,
+   "budget": 256,
+   "penalties": "app",
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "text": "Un paciente de 70 kg necesita amoxicilina a 15 mg/kg cada 8 horas. ¿Cuántos mg recibe por día? Respondé en una línea.",
+     "think": true,
+     "budget": 256
+    },
+    {
+     "text": "¿Y si pesara 50 kg? Respondé en una línea.",
+     "think": true,
+     "budget": 256
+    }
+   ]
+  },
+  {
+   "id": "rx_think_s11",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx.jpg",
+   "maxOut": 3000,
+   "think": true,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 11
+  },
+  {
+   "id": "rx_think_s23",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Basate solo en lo que muestra la imagen y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional.",
+   "text": "Radiografía de tórax frontal de un hombre de 67 años. Describí los hallazgos y tu impresión diagnóstica.",
+   "image": "rx.jpg",
+   "maxOut": 3000,
+   "think": true,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 23
+  },
+  {
+   "id": "sg_app",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Cuando hay una imagen, basate en lo que muestra y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional. Usá Markdown simple: títulos, negritas, listas y tablas para los valores de laboratorio. No uses LaTeX ni fórmulas con el signo $. Cuando calcules una cantidad (una dosis, un total), escribila sin separador de miles: 3150 mg, no 3,150 ni 3.150. Para los decimales usá coma (1,5 mg).",
+   "maxOut": 3584,
+   "think": true,
+   "budget": 1536,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 0,
+   "text": "-",
+   "turns": [
+    {
+     "image": "hemo_app.jpg",
+     "text": "Interpretá este análisis de laboratorio: qué valores están fuera de rango, qué cuadros sugieren en conjunto y qué estudios o consultas convendría hacer.",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    },
+    {
+     "text": "¿Qué estudios pedirías primero y por qué?",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    }
+   ],
+   "penalties": "app"
+  },
+  {
+   "id": "sg_guia",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Cuando hay una imagen, basate en lo que muestra y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional. Usá Markdown simple: títulos, negritas, listas y tablas para los valores de laboratorio. No uses LaTeX ni fórmulas con el signo $. Cuando calcules una cantidad (una dosis, un total), escribila sin separador de miles: 3150 mg, no 3,150 ni 3.150. Para los decimales usá coma (1,5 mg).",
+   "maxOut": 3584,
+   "think": true,
+   "budget": 1536,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 0,
+   "text": "-",
+   "turns": [
+    {
+     "image": "hemo_app.jpg",
+     "text": "Interpretá este análisis de laboratorio: qué valores están fuera de rango, qué cuadros sugieren en conjunto y qué estudios o consultas convendría hacer.",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    },
+    {
+     "text": "(Seguimiento: respondé esta pregunta concreta apoyándote en tu respuesta anterior, sin volver a interpretar todo el análisis.) ¿Qué estudios pedirías primero y por qué?",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    }
+   ],
+   "penalties": "app"
+  },
+  {
+   "id": "sg_sin_ngram",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Cuando hay una imagen, basate en lo que muestra y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional. Usá Markdown simple: títulos, negritas, listas y tablas para los valores de laboratorio. No uses LaTeX ni fórmulas con el signo $. Cuando calcules una cantidad (una dosis, un total), escribila sin separador de miles: 3150 mg, no 3,150 ni 3.150. Para los decimales usá coma (1,5 mg).",
+   "maxOut": 3584,
+   "think": true,
+   "budget": 1536,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 0,
+   "text": "-",
+   "turns": [
+    {
+     "image": "hemo_app.jpg",
+     "text": "Interpretá este análisis de laboratorio: qué valores están fuera de rango, qué cuadros sugieren en conjunto y qué estudios o consultas convendría hacer.",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    },
+    {
+     "text": "¿Qué estudios pedirías primero y por qué?",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    }
+   ]
+  },
+  {
+   "id": "sg_s7",
+   "system": "Sos un asistente médico para profesionales y estudiantes de ciencias de la salud. Respondé en español, con registro profesional y claro, sin modismos. Cuando hay una imagen, basate en lo que muestra y en la pregunta; si algo no se lee o no se puede afirmar, decilo. Señalá los hallazgos que requieran atención urgente. No reemplazás la evaluación de un profesional. Usá Markdown simple: títulos, negritas, listas y tablas para los valores de laboratorio. No uses LaTeX ni fórmulas con el signo $. Cuando calcules una cantidad (una dosis, un total), escribila sin separador de miles: 3150 mg, no 3,150 ni 3.150. Para los decimales usá coma (1,5 mg).",
+   "maxOut": 3584,
+   "think": true,
+   "budget": 1536,
+   "topK": 40,
+   "topP": 0.9,
+   "temperature": 0.45,
+   "seed": 7,
+   "text": "-",
+   "turns": [
+    {
+     "image": "hemo_app.jpg",
+     "text": "Interpretá este análisis de laboratorio: qué valores están fuera de rango, qué cuadros sugieren en conjunto y qué estudios o consultas convendría hacer.",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    },
+    {
+     "text": "¿Qué estudios pedirías primero y por qué?",
+     "think": true,
+     "budget": 1536,
+     "maxOutMsg": 3584
+    }
+   ],
+   "penalties": "app"
+  }
+ ]
+}

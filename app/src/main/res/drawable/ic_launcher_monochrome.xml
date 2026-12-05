@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono D-bordo «Globo lleno, bordó», estilo de la familia (fondo oscuro, un solo color que brilla). Generado por
+     scripts/icono/estilo_familia.py: cambiarlo ahí y volver a copiar. El anterior está en scripts/icono/anterior/. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+  <path android:pathData="M43,31 H65 A13,13 0 0 1 78,44 V56 A13,13 0 0 1 65,69 H52.5 L41.3,78.2 Q38.9,80 39.5,77.2 L41.6,69 H43 A13,13 0 0 1 30,56 V44 A13,13 0 0 1 43,31 Z" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" />
+  <path android:pathData="M35.5,51.5 L41.5,51.5 Q44,46.8 46.5,51.5 L50,51.5 L51.6,54 L54.8,38.8 L58.4,60.2 L60.9,51.5 L62.8,51.5 Q66.2,45.8 69.6,51.5 L72.5,51.5" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>
