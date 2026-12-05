@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- العربية (Arabic) -->
+<resources>
+    <string name="codigo_idioma">ar</string>
+    <string name="compartir_con">اسأل MiDoc</string>
+
+    <string name="conversaciones">المحادثات</string>
+    <string name="nueva_consulta">محادثة جديدة</string>
+    <string name="exportar">تصدير</string>
+    <string name="borrar">حذف</string>
+    <string name="aviso_medico">تنبيه طبي</string>
+    <string name="acerca_de">حول MiDoc</string>
+    <string name="idioma">اللغة</string>
+    <string name="idioma_del_sistema">لغة النظام</string>
+
+    <string name="seccion_modelo">النموذج</string>
+    <string name="activo">نشط</string>
+    <string name="acelerador">المسرّع</string>
+    <string name="cpu_sin_imagenes">لا يمكن تحليل الصور عند العمل على CPU.</string>
+    <string name="importar_modelo">استيراد نموذج (‎.litertlm)…</string>
+
+    <string name="local_100" formatted="false">100% محلي</string>
+    <string name="memoria_reducida">ذاكرة المحادثة مقلّصة</string>
+    <string name="no_pudo_cargar">⚠️ تعذّر تحميل %1$s</string>
+    <string name="gpu_no_cargo">⚠️ تعذّر التحميل على GPU: يعمل على CPU بلا صور</string>
+    <string name="no_es_compatible">⚠️ النموذج %1$s غير متوافق</string>
+
+    <string name="preparando">جارٍ التحضير…</string>
+    <string name="cargando_el_modelo">جارٍ تحميل النموذج…</string>
+    <string name="cargando_modelo">جارٍ تحميل %1$s…\nيستغرق ذلك بضع ثوانٍ</string>
+    <string name="cambiando_a">جارٍ التبديل إلى %1$s…\nسيُعاد تشغيل التطبيق تلقائيًا</string>
+    <string name="importando">جارٍ استيراد %1$s…\n%2$d%%</string>
+    <string name="modelo_importado_reinicio">تم استيراد النموذج\nسيُعاد تشغيل التطبيق تلقائيًا</string>
+    <string name="sin_modelo_utilizable">لا يوجد نموذج صالح للاستخدام</string>
+
+    <string name="exportar_conversacion">تصدير المحادثة</string>
+    <string name="exportar_texto">سيتم حفظ المحادثة «%1$s» في التنزيلات. يتضمن ملف PDF الصور.</string>
+    <string name="cancelar">إلغاء</string>
+    <string name="borrar_conversacion">حذف المحادثة؟</string>
+    <string name="borrar_texto">سيتم حذف المحادثة «%1$s» وصورها من الهاتف.</string>
+
+    <string name="no_se_pudo_exportar">تعذّر التصدير</string>
+    <string name="guardado_en_descargas">تم الحفظ في التنزيلات: %1$s</string>
+    <string name="compartir_archivo">مشاركة %1$s</string>
+    <string name="no_se_pudo_abrir_imagen">تعذّر فتح الصورة</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="zero">الحد الأقصى لعدد الصور في الرسالة الواحدة: %d</item>
+        <item quantity="one">الحد الأقصى لعدد الصور في الرسالة الواحدة: %d</item>
+        <item quantity="two">الحد الأقصى لعدد الصور في الرسالة الواحدة: %d</item>
+        <item quantity="few">الحد الأقصى لعدد الصور في الرسالة الواحدة: %d</item>
+        <item quantity="many">الحد الأقصى لعدد الصور في الرسالة الواحدة: %d</item>
+        <item quantity="other">الحد الأقصى لعدد الصور في الرسالة الواحدة: %d</item>
+    </plurals>
+    <string name="cpu_no_analiza">لا يمكن تحليل الصور عندما يعمل النموذج على CPU: انتقل إلى GPU من القائمة</string>
+    <string name="no_es_litertlm">هذا ليس نموذجًا بصيغة ‎.litertlm</string>
+    <string name="copia_incompleta">النسخة غير مكتملة: حاول مرة أخرى</string>
+    <string name="modelo_importado_menu">تم استيراد النموذج: اختره من القائمة</string>
+    <string name="no_se_pudo_importar">تعذّر استيراد النموذج</string>
+    <string name="nota_reinicio">أُعيد بناء ذاكرة هذه المحادثة: لم يعد النموذج يرى الصور السابقة. للسؤال عن إحداها، أرفقها مرة أخرى.</string>
+
+    <string name="falta_modelo">النموذج غير موجود</string>
+    <string name="falta_modelo_texto">يحتاج MiDoc إلى MedGemma 2 E4B (medgemma-2-e4b-it.litertlm, 4.7 GB). نزّله من Hugging Face (litert-community/medgemma-2-e4b-it-litert-lm، بعد قبول شروط HAI-DEF) ثم استورده مرة واحدة: بعد ذلك لا يستخدم التطبيق الإنترنت.</string>
+    <string name="importar_desde_descargas">استيراد النموذج من التنزيلات…</string>
+
+    <string name="vacio">اسأل عن الصحة أو أرفق صورة لنتائج تحاليل أو وصفة طبية أو أشعة سينية</string>
+    <string-array name="sugerencias">
+        <item>ماذا يعني انخفاض الفيريتين؟</item>
+        <item>ما الفحوصات الدورية الموصى بها ابتداءً من سن 50؟</item>
+        <item>اشرح لي ما هو HbA1c وما قيمه الطبيعية</item>
+    </string-array>
+
+    <string name="quitar">إزالة</string>
+    <string name="razonar">استدلال</string>
+    <string name="razona_siempre">مع الصور يكون الاستدلال مفعّلًا دائمًا</string>
+    <string name="puede_equivocarse">قد يخطئ · لا يغني عن الطبيب</string>
+    <string name="adjuntar_imagen">إرفاق صورة</string>
+    <string name="galeria">المعرض</string>
+    <string name="camara">الكاميرا</string>
+    <string name="preguntar_imagen">اسأل عن الصورة (اختياري)…</string>
+    <string name="escribir_consulta">اكتب سؤالك…</string>
+    <string name="detener">إيقاف</string>
+    <string name="enviar">إرسال</string>
+
+    <string name="analizando_imagen">جارٍ تحليل الصورة…</string>
+    <string name="pensando">جارٍ التفكير…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="zero">جارٍ الاستدلال… (%d كلمة)</item>
+        <item quantity="one">جارٍ الاستدلال… (%d كلمة)</item>
+        <item quantity="two">جارٍ الاستدلال… (%d كلمتان)</item>
+        <item quantity="few">جارٍ الاستدلال… (%d كلمات)</item>
+        <item quantity="many">جارٍ الاستدلال… (%d كلمة)</item>
+        <item quantity="other">جارٍ الاستدلال… (%d كلمة)</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="zero">الاستدلال (%d كلمة)</item>
+        <item quantity="one">الاستدلال (%d كلمة)</item>
+        <item quantity="two">الاستدلال (%d كلمتان)</item>
+        <item quantity="few">الاستدلال (%d كلمات)</item>
+        <item quantity="many">الاستدلال (%d كلمة)</item>
+        <item quantity="other">الاستدلال (%d كلمة)</item>
+    </plurals>
+    <string name="plegar">تصغير</string>
+    <string name="ver_razonamiento">عرض الاستدلال</string>
+    <string name="se_pausa">إذا غادرت التطبيق، تتوقف الإجابة مؤقتًا حتى تعود.</string>
+    <string name="aviso_imagen">قراءة آلية: قد تفوتها موجودات. وإذا قال النموذج «طبيعي» فهذا لا يستبعد شيئًا؛ اطلب من أخصائي أن يؤكد ذلك.</string>
+    <string name="copiar">نسخ</string>
+    <string name="terminando_anterior">⏳ جارٍ إنهاء الإجابة السابقة في الخلفية…</string>
+    <string name="consulta_con_imagen">سؤال مع صورة</string>
+
+    <string name="respuesta_detenida">تم إيقاف الإجابة.</string>
+    <string name="nota_respuesta_cortada">⚠️ قُطعت الإجابة: بدأ النموذج يكرر نفسه.</string>
+    <string name="nota_sin_respuesta">⚠️ استمر النموذج في الاستدلال ولم يُجب أبدًا. حاول مرة أخرى أو اجعل سؤالك أكثر تحديدًا.</string>
+    <string name="nota_bucle_razonando">⚠️ علِق النموذج أثناء الاستدلال (ظل يكرر نفسه)، فأُوقِف قبل أن يجيب. حاول مرة أخرى أو اجعل سؤالك أكثر تحديدًا.</string>
+
+    <string name="modelo_no_cargado">لم يتم تحميل النموذج</string>
+    <string name="modelo_ocupado">لا يزال النموذج مشغولًا بالإجابة السابقة؛ حاول مرة أخرى بعد قليل</string>
+    <string name="mensaje_largo">الرسالة طويلة جدًا بالنسبة إلى ذاكرة النموذج: اختصرها.</string>
+    <string name="modelo_trabado">توقف النموذج عن الاستجابة. حاول مرة أخرى.</string>
+
+    <string name="acerca_texto">أسئلة صحية مع MedGemma 2، نموذج الذكاء الاصطناعي الطبي من Google، وهو يعمل بالكامل على الهاتف: بلا إنترنت وبلا خوادم. يقرأ النصوص والصور.</string>
+    <string name="version">الإصدار %1$s</string>
+    <string name="imagenes_tokens">تُعالَج الصور بحجم 1120 رمزًا، ودائمًا مع الاستدلال</string>
+    <string name="memoria_chat">عدد الرموز في ذاكرة المحادثة الحالية: %1$d من %2$d</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="zero">%d محادثة محفوظة</item>
+        <item quantity="one">%d محادثة محفوظة</item>
+        <item quantity="two">%d محادثتان محفوظتان</item>
+        <item quantity="few">%d محادثات محفوظة</item>
+        <item quantity="many">%d محادثة محفوظة</item>
+        <item quantity="other">%d محادثة محفوظة</item>
+    </plurals>
+    <string name="no_reemplaza">لا يغني عن الاستشارة الطبية.</string>
+    <string name="cerrar">إغلاق</string>
+
+    <string name="antes_de_usar">قبل استخدام MiDoc</string>
+    <string name="aviso_1">يستخدم MiDoc نموذج MedGemma 2، وهو نموذج ذكاء اصطناعي. قد يخطئ، أو يغفل عن معلومات مهمة، أو يختلقها.</string>
+    <string name="aviso_2">لا يغني عن الاستشارة أو التشخيص أو التقرير الذي يقدمه أخصائي الرعاية الصحية.</string>
+    <string name="aviso_3">مع الصور (صور الأشعة السينية، وصور نتائج التحاليل أو الجلد) قد لا يرى النموذج آفةً: وإذا قال النموذج «طبيعي» فهذا لا يستبعد شيئًا.</string>
+    <string name="aviso_urgencia">في حالة الطوارئ، اتصل برقم الطوارئ المحلي.</string>
+    <string name="aviso_privacidad">يعمل كل شيء على الهاتف: لا تغادر أسئلتك وصورك الجهاز أبدًا، ولا يستخدم التطبيق الإنترنت.</string>
+    <string name="entendido">فهمت</string>
+
+    <string name="imagen_adjunta">صورة مرفقة</string>
+    <string name="imagen">صورة</string>
+
+    <string name="export_aviso">أنشأ MiDoc هذا المستند باستخدام MedGemma 2، وهو نموذج ذكاء اصطناعي يعمل على الهاتف. قد يخطئ، ولا يغني عن الاستشارة ولا عن تقرير الأخصائي.</string>
+    <string name="rol_consulta">سؤال</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="zero">[%d صورة مرفقة: انظر ملف PDF]</item>
+        <item quantity="one">[%d صورة مرفقة: انظر ملف PDF]</item>
+        <item quantity="two">[%d صورتان مرفقتان: انظر ملف PDF]</item>
+        <item quantity="few">[%d صور مرفقة: انظر ملف PDF]</item>
+        <item quantity="many">[%d صورة مرفقة: انظر ملف PDF]</item>
+        <item quantity="other">[%d صورة مرفقة: انظر ملف PDF]</item>
+    </plurals>
+
+    <string name="huevo_fc">HR</string>
+    <string name="huevo_lpm">bpm</string>
+    <string name="huevo_volver">انقر للعودة</string>
+</resources>

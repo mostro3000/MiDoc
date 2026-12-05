@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Русский (Russian) -->
+<resources>
+    <string name="codigo_idioma">ru</string>
+    <string name="compartir_con">Спросить MiDoc</string>
+
+    <string name="conversaciones">Диалоги</string>
+    <string name="nueva_consulta">Новый диалог</string>
+    <string name="exportar">Экспорт</string>
+    <string name="borrar">Удалить</string>
+    <string name="aviso_medico">Медицинское предупреждение</string>
+    <string name="acerca_de">О приложении MiDoc</string>
+    <string name="idioma">Язык</string>
+    <string name="idioma_del_sistema">Язык системы</string>
+
+    <string name="seccion_modelo">МОДЕЛЬ</string>
+    <string name="activo">Активна</string>
+    <string name="acelerador">Ускоритель</string>
+    <string name="cpu_sin_imagenes">На CPU изображения анализировать нельзя.</string>
+    <string name="importar_modelo">Импортировать модель (.litertlm)…</string>
+
+    <string name="local_100" formatted="false">100 % локально</string>
+    <string name="memoria_reducida">память чата сокращена</string>
+    <string name="no_pudo_cargar">⚠️ не удалось загрузить %1$s</string>
+    <string name="gpu_no_cargo">⚠️ не удалось загрузить на GPU: CPU без изображений</string>
+    <string name="no_es_compatible">⚠️ модель %1$s несовместима</string>
+
+    <string name="preparando">Подготовка…</string>
+    <string name="cargando_el_modelo">Загрузка модели…</string>
+    <string name="cargando_modelo">Загрузка %1$s…\nЭто займёт несколько секунд</string>
+    <string name="cambiando_a">Переключение на %1$s…\nПриложение перезапустится автоматически</string>
+    <string name="importando">Импорт %1$s…\n%2$d %%</string>
+    <string name="modelo_importado_reinicio">Модель импортирована\nПриложение перезапустится автоматически</string>
+    <string name="sin_modelo_utilizable">Нет подходящей модели</string>
+
+    <string name="exportar_conversacion">Экспорт диалога</string>
+    <string name="exportar_texto">Диалог «%1$s» будет сохранён в папке «Загрузки». Изображения войдут в PDF.</string>
+    <string name="cancelar">Отмена</string>
+    <string name="borrar_conversacion">Удалить диалог?</string>
+    <string name="borrar_texto">Диалог «%1$s» и его изображения будут удалены с телефона.</string>
+
+    <string name="no_se_pudo_exportar">Не удалось экспортировать</string>
+    <string name="guardado_en_descargas">Сохранено в папке «Загрузки»: %1$s</string>
+    <string name="compartir_archivo">Поделиться файлом %1$s</string>
+    <string name="no_se_pudo_abrir_imagen">Не удалось открыть изображение</string>
+    <plurals name="hasta_n_imagenes">
+        <item quantity="one">Не более %d изображения в одном сообщении</item>
+        <item quantity="few">Не более %d изображений в одном сообщении</item>
+        <item quantity="many">Не более %d изображений в одном сообщении</item>
+        <item quantity="other">Не более %d изображения в одном сообщении</item>
+    </plurals>
+    <string name="cpu_no_analiza">Когда модель работает на CPU, изображения не анализируются: переключитесь на GPU в меню</string>
+    <string name="no_es_litertlm">Это не модель .litertlm</string>
+    <string name="copia_incompleta">Копия неполная: попробуйте ещё раз</string>
+    <string name="modelo_importado_menu">Модель импортирована: выберите её в меню</string>
+    <string name="no_se_pudo_importar">Не удалось импортировать модель</string>
+    <string name="nota_reinicio">Память этого чата пересоздана: модель больше не видит прежние изображения. Чтобы спросить об одном из них, прикрепите его снова.</string>
+
+    <string name="falta_modelo">Модель не найдена</string>
+    <string name="falta_modelo_texto">Для работы MiDoc нужна модель MedGemma 2 E4B (medgemma-2-e4b-it.litertlm, 4,7 ГБ). Скачайте её с Hugging Face (litert-community/medgemma-2-e4b-it-litert-lm, приняв условия HAI-DEF) и один раз импортируйте: после этого приложение не использует интернет.</string>
+    <string name="importar_desde_descargas">Импортировать модель из папки «Загрузки»…</string>
+
+    <string name="vacio">Задайте вопрос о здоровье или прикрепите фото результатов анализов, рецепта или рентгеновского снимка</string>
+    <string-array name="sugerencias">
+        <item>Что означает низкий уровень ферритина?</item>
+        <item>Какие профилактические обследования рекомендуются с 50 лет?</item>
+        <item>Объясните, что такое HbA1c и какие значения считаются нормальными</item>
+    </string-array>
+
+    <string name="quitar">Убрать</string>
+    <string name="razonar">Рассуждение</string>
+    <string name="razona_siempre">С изображениями модель всегда рассуждает</string>
+    <string name="puede_equivocarse">Может ошибаться · не заменяет врача</string>
+    <string name="adjuntar_imagen">Прикрепить изображение</string>
+    <string name="galeria">Галерея</string>
+    <string name="camara">Камера</string>
+    <string name="preguntar_imagen">Вопрос об изображении (необязательно)…</string>
+    <string name="escribir_consulta">Введите вопрос…</string>
+    <string name="detener">Остановить</string>
+    <string name="enviar">Отправить</string>
+
+    <string name="analizando_imagen">анализирует изображение…</string>
+    <string name="pensando">думает…</string>
+    <plurals name="razonando_palabras">
+        <item quantity="one">Рассуждает… (%d слово)</item>
+        <item quantity="few">Рассуждает… (%d слова)</item>
+        <item quantity="many">Рассуждает… (%d слов)</item>
+        <item quantity="other">Рассуждает… (%d слова)</item>
+    </plurals>
+    <plurals name="razonamiento_palabras">
+        <item quantity="one">Рассуждение (%d слово)</item>
+        <item quantity="few">Рассуждение (%d слова)</item>
+        <item quantity="many">Рассуждение (%d слов)</item>
+        <item quantity="other">Рассуждение (%d слова)</item>
+    </plurals>
+    <string name="plegar">Свернуть</string>
+    <string name="ver_razonamiento">Показать рассуждение</string>
+    <string name="se_pausa">Если вы выйдете из приложения, ответ приостановится до вашего возвращения.</string>
+    <string name="aviso_imagen">Автоматический анализ: модель может пропустить находки. Ответ модели «норма» ничего не исключает; пусть результат подтвердит специалист.</string>
+    <string name="copiar">Копировать</string>
+    <string name="terminando_anterior">⏳ Завершение предыдущего ответа в фоновом режиме…</string>
+    <string name="consulta_con_imagen">Вопрос с изображением</string>
+
+    <string name="respuesta_detenida">Ответ остановлен.</string>
+    <string name="nota_respuesta_cortada">⚠️ Ответ прерван: модель начала повторяться.</string>
+    <string name="nota_sin_respuesta">⚠️ Модель продолжала рассуждать и так и не ответила. Попробуйте ещё раз или сформулируйте вопрос конкретнее.</string>
+    <string name="nota_bucle_razonando">⚠️ Модель застряла в рассуждении (повторяла одно и то же) и была остановлена, прежде чем успела ответить. Попробуйте ещё раз или сформулируйте вопрос конкретнее.</string>
+
+    <string name="modelo_no_cargado">Модель не загружена</string>
+    <string name="modelo_ocupado">Модель ещё занята предыдущим ответом; попробуйте ещё раз чуть позже</string>
+    <string name="mensaje_largo">Сообщение слишком длинное для памяти модели: сократите его.</string>
+    <string name="modelo_trabado">Модель перестала отвечать. Попробуйте ещё раз.</string>
+
+    <string name="acerca_texto">Вопросы о здоровье с MedGemma 2 — медицинской моделью ИИ от Google, которая работает целиком на телефоне: без интернета и без серверов. Модель читает текст и изображения.</string>
+    <string name="version">Версия %1$s</string>
+    <string name="imagenes_tokens">Изображения по 1120 токенов, всегда с рассуждением</string>
+    <string name="memoria_chat">Токенов в памяти текущего чата: %1$d из %2$d</string>
+    <plurals name="conversaciones_guardadas">
+        <item quantity="one">%d сохранённый диалог</item>
+        <item quantity="few">%d сохранённых диалога</item>
+        <item quantity="many">%d сохранённых диалогов</item>
+        <item quantity="other">%d сохранённого диалога</item>
+    </plurals>
+    <string name="no_reemplaza">Не заменяет консультацию врача.</string>
+    <string name="cerrar">Закрыть</string>
+
+    <string name="antes_de_usar">Перед использованием MiDoc</string>
+    <string name="aviso_1">MiDoc использует MedGemma 2 — модель искусственного интеллекта. Она может ошибаться, упускать важные сведения или выдумывать их.</string>
+    <string name="aviso_2">Не заменяет консультацию, диагноз или заключение медицинского специалиста.</string>
+    <string name="aviso_3">На изображениях (рентгеновских снимках, фото результатов анализов или кожи) модель может не увидеть очаг поражения: ответ модели «норма» ничего не исключает.</string>
+    <string name="aviso_urgencia">В неотложной ситуации звоните по местному номеру экстренной помощи.</string>
+    <string name="aviso_privacidad">Всё работает на телефоне: ваши вопросы и изображения никогда не покидают устройство, а приложение не использует интернет.</string>
+    <string name="entendido">Понятно</string>
+
+    <string name="imagen_adjunta">Прикреплённое изображение</string>
+    <string name="imagen">Изображение</string>
+
+    <string name="export_aviso">Создано в MiDoc с помощью MedGemma 2 — модели ИИ, которая работает на телефоне. Она может ошибаться и не заменяет ни консультацию, ни заключение специалиста.</string>
+    <string name="rol_consulta">Вопрос</string>
+    <plurals name="imagenes_ver_pdf">
+        <item quantity="one">[%d прикреплённое изображение: см. PDF]</item>
+        <item quantity="few">[%d прикреплённых изображения: см. PDF]</item>
+        <item quantity="many">[%d прикреплённых изображений: см. PDF]</item>
+        <item quantity="other">[%d прикреплённого изображения: см. PDF]</item>
+    </plurals>
+
+    <string name="huevo_fc">ЧСС</string>
+    <string name="huevo_lpm">уд/мин</string>
+    <string name="huevo_volver">нажмите, чтобы вернуться</string>
+</resources>
