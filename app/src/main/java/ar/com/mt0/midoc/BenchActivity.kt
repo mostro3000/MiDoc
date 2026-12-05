@@ -39,7 +39,7 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 
 /**
- * Banco de pruebas de la fase 0 (ver ANALISIS.md). Carga un .litertlm con la configuración que llega
+ * Banco de pruebas de la fase 0 (ver docs/ANALYSIS.md). Carga un .litertlm con la configuración que llega
  * por extras del intent, corre las pruebas de files/bench/plan.json y agrega una línea JSON por prueba
  * a files/bench/results.jsonl. Al terminar crea files/bench/done_<tag> y mata el proceso: cada
  * configuración corre en un proceso limpio (la GPU y el engine no se reutilizan entre corridas).

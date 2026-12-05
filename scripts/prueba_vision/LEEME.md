@@ -1,6 +1,6 @@
 # Prueba de visión (fase 0 de MiDoc)
 
-Mismas dos imágenes y mismo system prompt (`prompts.py`) para comparar modelos. Ver `../../ANALISIS.md`.
+Mismas dos imágenes y mismo system prompt (`prompts.py`) para comparar modelos. Ver `../../docs/ANALYSIS.md` (en inglés).
 
 - `hemograma_sintetico.jpg`: foto sintética de un análisis (generada con `mk_img.py`). Esperado: anemia
   microcítica ferropénica (Hb 10,2; Hto 31; VCM 72; ferritina 8), diabetes por criterios (glucemia 131 y
@@ -26,7 +26,7 @@ LiteRT-LM (como en el teléfono, pero en la CPU de la PC):
 1,0, top-p 0,95, top-k 64). `--think`: razonamiento. `--seed N`: semilla (7 por defecto). En la CPU de la
 notebook, con 8 hilos, la primera respuesta con imagen a 1120 tarda ~40 s.
 
-Ollama (indicio de calidad; ver las salvedades en ANALISIS.md, sección 10):
+Ollama (indicio de calidad; ver las salvedades en docs/ANALYSIS.md, sección 3):
 
     python3 -I ollama_test.py medgemma2:e4b rx_neumonia_lm_derecho_cc0.jpg rx --cpu --seeds 7,11,23
 
@@ -38,7 +38,7 @@ radiografía y no se puede cambiar.
 
 `resultados/`: salidas guardadas el 2026-12-04. Gemma 4 E4B: CPU de la notebook, 280 tokens por imagen,
 semillas 7 (sin sufijo), 11 y 23. `resultados/descartados_vulkan_igpu/`: MedGemma 2 por Ollama en la Iris
-Xe (hemograma con 3 semillas; la radiografía se cayó). Son válidos solo como indicio: ver ANALISIS.md,
+Xe (hemograma con 3 semillas; la radiografía se cayó). Son válidos solo como indicio: ver docs/ANALYSIS.md,
 sección 3.
 
 MedGemma 2 (2026-12-05), radiografías: `medgemma2-e4b_notebook-cpu_<presupuesto>_<caso>.txt` es el `.litertlm`

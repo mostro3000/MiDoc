@@ -6,7 +6,9 @@ chat with RAG. From it MiDoc kept the engine and its workarounds, the history, t
 the RAG and Gemini Nano. Every measurement behind the design is in [ANALYSIS.md](ANALYSIS.md): read it before you
 change the engine.
 
-**The comments in the source code are in Spanish.** Identifiers are a mix of Spanish and English.
+**The comments in the source code are in Spanish.** Identifiers are a mix of Spanish and English. Comments that cite
+`../IA`, or its `CLAUDE.md`, mean that earlier prototype, which is not published:
+[ANALYSIS.md, section 5](ANALYSIS.md#5-what-is-reused-from-the-earlier-prototype) lists what came from it.
 
 Only one phone has been used for development and testing: a Samsung Galaxy S25 Ultra (Snapdragon 8 Elite, 12 GB),
 over wireless adb.

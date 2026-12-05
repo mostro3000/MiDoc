@@ -89,9 +89,9 @@
   reasoning. *Stop* ends an answer early.
 - Ask follow-up questions in the same conversation. The model remembers it up to its 8192-token context. When the
   conversation no longer fits, MiDoc keeps the most recent turns and lets you know.
-- Answers take time. On the S25 Ultra, with battery saver on, a text answer took from about 15 seconds to a minute
-  depending on its length, an image with reasoning one to two and a half minutes, and a follow-up question in a
-  chat with an image three to four minutes, most of it reasoning. MiDoc keeps the screen on while it answers. If
+- Answers take time. In the demo, on the S25 Ultra with battery saver on, a text question took under a minute,
+  the photo of a lab report about two minutes with its reasoning, and a follow-up question in that chat three and
+  a half minutes, most of it reasoning. Longer answers take longer. MiDoc keeps the screen on while it answers. If
   you leave the app, the answer pauses until you come back.
 - The menu (☰) has your conversations, *New conversation*, *Export*, *Delete*, the *Medical disclaimer*, *About
   MiDoc* and *Language*. Under *Model* you can choose the model and the accelerator (GPU or CPU), or import another
