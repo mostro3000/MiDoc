@@ -106,8 +106,8 @@
 - Conversations and images are kept in the app's private storage and are deleted with the conversation or when
   you uninstall the app. Exports go to Downloads only when you ask for one.
 - The LiteRT runtime brings in WorkManager and Play Asset Delivery, which add the `FOREGROUND_SERVICE`,
-  `WAKE_LOCK`, `ACCESS_NETWORK_STATE` and `RECEIVE_BOOT_COMPLETED` permissions. None of them allows network
-  access.
+  `FOREGROUND_SERVICE_DATA_SYNC`, `WAKE_LOCK`, `ACCESS_NETWORK_STATE` and `RECEIVE_BOOT_COMPLETED` permissions. None
+  of them allows network access.
 
 ## Building from source
 
