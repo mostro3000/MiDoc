@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -71,10 +70,6 @@ fun DialogoAcerca(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
-                Spacer(Modifier.height(4.dp))
-                // La firma de la familia, como en el huevo de pascua.
-                Text("h4ck3.ar", style = MaterialTheme.typography.labelLarge, fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.tertiary)
             }
         },
         confirmButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.cerrar)) } },

@@ -118,6 +118,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.sp
 import ar.com.mt0.midoc.BuildConfig
 import ar.com.mt0.midoc.ChatHistoryStore
@@ -663,8 +664,11 @@ private fun BarraEntrada(
                 if (importando) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
             }
         }
+        // zIndex: los toques se prueban primero acá. Desde Compose 1.7 el TextField de abajo agranda su zona táctil
+        // 40 dp hacia arriba y 10 dp a los costados (escritura con lápiz) y, como se declara después, se quedaba con
+        // los toques sobre la parte derecha del chip: solo respondía la lamparita (S25, 2026-12-05).
         Row(
-            Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp),
+            Modifier.fillMaxWidth().zIndex(1f).padding(start = 12.dp, end = 12.dp, top = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Con imágenes (adjuntas o ya en el chat) razona siempre: el chip queda prendido y trabado.
@@ -692,7 +696,7 @@ private fun BarraEntrada(
             Modifier.fillMaxWidth().padding(horizontal = 8.dp).padding(top = 4.dp, bottom = 10.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
-            Box {
+            Box(Modifier.zIndex(1f)) {   // por lo mismo: el borde derecho del botón quedaba bajo la zona del TextField
                 IconButton(
                     onClick = { menu = true },
                     enabled = visionOk && adjuntos.size < GemmaEngine.MAX_IMAGES_POR_MENSAJE,
