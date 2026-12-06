@@ -8,7 +8,7 @@
 > in our tests it called a chest X-ray with pneumonia "normal", so **a "normal" from the model rules nothing out**.
 > Do not use MiDoc to make clinical decisions. In an emergency, call your local emergency number.
 
-▶ **[Watch the 3-minute demo](https://github.com/mostro3000/MiDoc/releases/download/v0.2.0/MiDoc-demo.mp4)**
+▶ **[Watch the 3-minute demo](https://youtu.be/K-klQjP4LjI)**
 · ⬇ **[Download the APK](https://github.com/mostro3000/MiDoc/releases/latest)**
 
 <p align="center">
