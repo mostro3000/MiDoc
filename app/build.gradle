@@ -27,7 +27,14 @@ android {
 
     // Firma de la release: keystore.properties en la raíz (storeFile, storePassword, keyAlias, keyPassword; no se
     // versiona) o el archivo que indique -Pfirma=RUTA. Sin él, assembleRelease sale sin firmar.
+    // Sin ese archivo, -PfirmaAlmacen=RUTA y -PfirmaAlias=ALIAS también firman la release: la contraseña, la misma
+    // para el almacén y la clave, sale de la propiedad de Gradle KS_STORE_PASS (por ejemplo, de
+    // ~/.gradle/gradle.properties).
     def archivoFirma = rootProject.file(findProperty('firma') ?: 'keystore.properties')
+    def almacenFirma = findProperty('firmaAlmacen')
+    def aliasFirma = findProperty('firmaAlias')
+    def claveFirma = findProperty('KS_STORE_PASS')
+    def firmaLista = archivoFirma.exists() || almacenFirma != null
     signingConfigs {
         release {
             if (archivoFirma.exists()) {
@@ -37,6 +44,11 @@ android {
                 storePassword p['storePassword']
                 keyAlias p['keyAlias']
                 keyPassword p['keyPassword']
+            } else if (almacenFirma != null) {
+                storeFile rootProject.file(almacenFirma)
+                storePassword claveFirma
+                keyAlias aliasFirma
+                keyPassword claveFirma
             }
         }
     }
@@ -45,7 +57,7 @@ android {
         release {
             // Sin R8: LiteRT-LM llega por JNI y reflexión, y el APK pesa por las bibliotecas nativas, no por el dex.
             minifyEnabled false
-            if (archivoFirma.exists()) signingConfig signingConfigs.release
+            if (firmaLista) signingConfig signingConfigs.release
         }
     }
 

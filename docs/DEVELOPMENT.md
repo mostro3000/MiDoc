@@ -53,7 +53,14 @@ keyAlias=…
 keyPassword=…
 ```
 
-Without one, the APK comes out unsigned. `BenchActivity` is declared only in `app/src/debug/AndroidManifest.xml`, so
+Without that file, you can pass the store and the alias on the command line instead. The password, the same for the
+store and the key, then comes from the `KS_STORE_PASS` Gradle property, for example in `~/.gradle/gradle.properties`:
+
+```bash
+./gradlew assembleRelease -PfirmaAlmacen=/path/to/upload.jks -PfirmaAlias=…
+```
+
+Without either, the APK comes out unsigned. `BenchActivity` is declared only in `app/src/debug/AndroidManifest.xml`, so
 release builds don't have it.
 
 `-Pprueba` builds the same app as `ar.com.mt0.midoc.prueba`, and names the release file `-prueba`. It installs next
